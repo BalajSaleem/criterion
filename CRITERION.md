@@ -62,7 +62,7 @@ User speaks question
 
 - **Framework**: Next.js 15, React 19, TypeScript
 - **AI SDK**: Vercel AI SDK (streamText, tool calling, multi-step agents)
-- **LLM**: GPT5 Mini (primary), GPT4 Turbo (reasoning)
+- **LLM**: Meta Muse Ember 1.1 via AI Gateway (`meta/muse-ember-1.1`) for chat, reasoning and titles
 - **Voice**: OpenAI Realtime API (gpt-4o-realtime-preview-2024-12-17, WebRTC)
 - **Embeddings**: Gemini gemini-embedding-001 via AI Gateway (768-dim, RETRIEVAL_QUERY task type)
 - **Database**: PostgreSQL + pgvector (HNSW index), Drizzle ORM

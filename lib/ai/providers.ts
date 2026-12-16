@@ -33,14 +33,14 @@ export const myProvider = isTestEnvironment
   : customProvider({
       languageModels: {
         "chat-model": wrapLanguageModel({
-          model: gateway.languageModel("zai/glm-5.3-flash"),
+          model: gateway.languageModel("meta/muse-ember-1.1"),
           middleware,
         }),
         "chat-model-reasoning": wrapLanguageModel({
-          model: gateway.languageModel("zai/glm-5.3-flash"),
+          model: gateway.languageModel("meta/muse-ember-1.1"),
           middleware,
         }),
-        "title-model": gateway.languageModel("zai/glm-5.3-flash"),
-        "artifact-model": gateway.languageModel("zai/glm-5.3-flash"),
+        "title-model": gateway.languageModel("meta/muse-ember-1.1"),
+        "artifact-model": gateway.languageModel("meta/muse-ember-1.1"),
       },
     });
