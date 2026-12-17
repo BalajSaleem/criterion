@@ -5,7 +5,7 @@
   "description": "Islamic Da'i chatbot with Quran RAG (Retrieval Augmented Generation)",
   "scripts": {
     "dev": "next dev --turbo",
-    "build": "tsx lib/db/migrate && next build",
+    "build": "tsx lib/db/migrate && tsx scripts/ingest-tafsir.ts --if-missing && next build",
     "start": "next start",
     "lint": "npx ultracite@latest check",
     "format": "npx ultracite@latest fix",

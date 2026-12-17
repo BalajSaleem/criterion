@@ -4,11 +4,12 @@
  *
  * Data: data/tafsir-ibn-kathir-en.json (built by scripts/convert-tafsir.py)
  * Run with: pnpm ingest:tafsir
+ * `pnpm build` runs it with --if-missing, so deploys load the data once.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { config } from "dotenv";
-import { eq } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { type TafsirBlock, tafsirEntry } from "@/lib/db/schema";
@@ -48,6 +49,19 @@ async function ingestTafsir() {
   // biome-ignore lint: Forbidden non-null assertion.
   const client = postgres(process.env.POSTGRES_URL!);
   const db = drizzle(client);
+
+  // --if-missing (used by `pnpm build`): skip when the data is already loaded
+  if (process.argv.includes("--if-missing")) {
+    const [{ value }] = await db
+      .select({ value: count() })
+      .from(tafsirEntry)
+      .where(eq(tafsirEntry.source, data.source));
+    if (value === data.total_entries) {
+      console.log(`✓ ${value} tafsir passages already loaded, skipping`);
+      await client.end();
+      return;
+    }
+  }
 
   await db.transaction(async (tx) => {
     await tx.delete(tafsirEntry).where(eq(tafsirEntry.source, data.source));

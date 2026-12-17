@@ -246,7 +246,7 @@ lib/topics.ts                    # Topic definitions & queries
 pnpm ingest:quran          # English master (~10 min)
 pnpm ingest:quran:slovak   # Slovak translation (~5 min)
 pnpm ingest:hadith         # ~20 min
-pnpm ingest:tafsir         # <1 min, re-runnable (replaces rows)
+pnpm ingest:tafsir         # <1 min, re-runnable (replaces rows); `pnpm build` runs it with --if-missing
 ```
 
 ---
