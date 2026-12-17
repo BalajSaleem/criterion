@@ -11,58 +11,102 @@ export interface ParsedReference {
   originalInput: string;
 }
 
+/** Example shown to models when a reference can't be parsed */
+export const REFERENCE_FORMAT_HINT =
+  'Use "surah:ayah" or "surah:start-end" with numbers, e.g. "2:255" or "2:255-257".';
+
+// "2:255", "2 : 255", "2.255", "Al-Baqarah 2:255", "2:255-257", "2:255-2:257"
+const NUMERIC_REF =
+  /(\d{1,3})\s*[:.]\s*(\d{1,3})(?:\s*-\s*(?:\d{1,3}\s*[:.]\s*)?(\d{1,3}))?\s*\)?$/;
+// "Surah 2, verse 255", "surah 2 ayah 255-257"
+const WORDED_REF =
+  /(\d{1,3})\D*?\b(?:ayahs?|ayat|aya|verses?|v)\.?\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?\s*$/i;
+// "Al-Baqarah 255", "Al-Baqarah:255-257"
+const NAMED_REF =
+  /^(.*?[a-z'].*?)\s*[\s:.]\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?\s*$/i;
+
+const DASHES = /[\u2010-\u2015\u2212]/g;
+
+const SURAH_WORD = /\b(surah|surat|sura)\b/g;
+const NON_LETTER = /[^a-z]/g;
+const ARTICLE = /^(al|an|ar|as|at|ad|adh|az|ash)(?=[a-z]{3,})/;
+
+const normalizeSurahName = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(SURAH_WORD, "")
+    .replace(NON_LETTER, "")
+    .replace(ARTICLE, "");
+
+let surahNameIndex: Map<string, number> | null = null;
+
+function findSurahByName(name: string): number | null {
+  if (!surahNameIndex) {
+    surahNameIndex = new Map();
+    for (let n = 1; n <= 114; n++) {
+      const meta = getSurahMetadata(n);
+      if (meta) {
+        surahNameIndex.set(normalizeSurahName(meta.transliteration), n);
+        surahNameIndex.set(normalizeSurahName(meta.translation), n);
+      }
+    }
+  }
+  const key = normalizeSurahName(name);
+  return key ? (surahNameIndex.get(key) ?? null) : null;
+}
+
 /**
- * Parse a Quran reference string into structured data
- * Supports formats:
- * - Single verse: "2:255"
- * - Verse range: "2:10-20"
- * - Batch: ["2:255", "18:10", "67:2"]
+ * Parse a Quran reference string into structured data.
+ * Forgiving about the formats models send:
+ * - "2:255", "2 : 255", "2.255", "2:255-257", "2:255–2:257"
+ * - "Al-Baqarah 2:255", "Surah 2, verse 255", "Al-Baqarah 255"
  */
-export function parseQuranReference(
-  reference: string
-): ParsedReference | null {
-  const trimmed = reference.trim();
+export function parseQuranReference(reference: string): ParsedReference | null {
+  const trimmed = reference.trim().replace(DASHES, "-");
 
-  // Match pattern: surah:ayah or surah:ayah-ayah
-  const rangeMatch = trimmed.match(/^(\d+):(\d+)-(\d+)$/);
-  const singleMatch = trimmed.match(/^(\d+):(\d+)$/);
+  let surahNumber: number | null = null;
+  let start: string | undefined;
+  let end: string | undefined;
 
-  if (rangeMatch) {
-    const surahNumber = parseInt(rangeMatch[1], 10);
-    const startAyah = parseInt(rangeMatch[2], 10);
-    const endAyah = parseInt(rangeMatch[3], 10);
-
-    return {
-      surahNumber,
-      startAyah,
-      endAyah,
-      isRange: true,
-      originalInput: reference,
-    };
+  const numeric = trimmed.match(NUMERIC_REF);
+  const worded = numeric ? null : trimmed.match(WORDED_REF);
+  if (numeric || worded) {
+    const m = (numeric ?? worded) as RegExpMatchArray;
+    surahNumber = Number.parseInt(m[1], 10);
+    start = m[2];
+    end = m[3];
+  } else {
+    const named = trimmed.match(NAMED_REF);
+    if (named) {
+      surahNumber = findSurahByName(named[1]);
+      start = named[2];
+      end = named[3];
+    }
   }
 
-  if (singleMatch) {
-    const surahNumber = parseInt(singleMatch[1], 10);
-    const ayahNumber = parseInt(singleMatch[2], 10);
-
-    return {
-      surahNumber,
-      startAyah: ayahNumber,
-      endAyah: ayahNumber,
-      isRange: false,
-      originalInput: reference,
-    };
+  if (surahNumber === null || start === undefined) {
+    return null;
   }
 
-  return null;
+  const startAyah = Number.parseInt(start, 10);
+  const endAyah = end ? Number.parseInt(end, 10) : startAyah;
+
+  return {
+    surahNumber,
+    startAyah,
+    endAyah,
+    isRange: endAyah !== startAyah,
+    originalInput: reference,
+  };
 }
 
 /**
  * Validate a parsed reference against Quran metadata
  */
-export function validateReference(
-  parsed: ParsedReference
-): { valid: boolean; error?: string } {
+export function validateReference(parsed: ParsedReference): {
+  valid: boolean;
+  error?: string;
+} {
   // Validate Surah number
   if (parsed.surahNumber < 1 || parsed.surahNumber > 114) {
     return {

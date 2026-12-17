@@ -8,52 +8,39 @@ import {
 import {
   calculateContextWindow,
   parseQuranReference,
+  REFERENCE_FORMAT_HINT,
   validateReference,
 } from "@/lib/quran-reference-parser";
 import { getSurahMetadata } from "@/lib/quran-metadata";
 
 export const getQuranByReference = tool({
-  description: `Fetch specific Quran verses by exact reference (Surah:Ayah notation).
-  
-  Use this tool when:
-  - You need a specific verse by number (e.g., "2:255" for Ayat al-Kursi)
-  - User asks for a specific reference
-  - You want to cite an exact verse you know about
-  - You need multiple specific verses at once
-  
-  Supports:
-  - Single verse: "2:255"
-  - Verse range: "2:10-20" 
-  - Batch lookup: ["2:255", "18:10", "67:2"]
-  - Context window: adds surrounding verses for better understanding
-  
-  Do NOT use this for semantic search or topic exploration - use queryQuran for that.`,
+  description: `Fetch specific Quran verses by exact reference (surah:ayah).
+Use it when you know the reference: a verse the user named, a famous verse (e.g. 2:255), or a passage around a verse found by queryQuran.
+Do NOT use it for topic search; use queryQuran for that.
+Example input: {"references": ["2:255", "18:10-20"], "contextVerses": 0}`,
 
   inputSchema: z.object({
     references: z
-      .union([z.string(), z.array(z.string())])
+      .array(z.string())
+      .min(1)
+      .max(10)
       .describe(
-        'Quran reference(s) in format "Surah:Ayah" (e.g., "2:255") or "Surah:Start-End" (e.g., "2:10-20"). Can be a single string or array of strings for batch lookup.'
+        'List of 1-10 references, each "surah:ayah" or "surah:start-end" using numbers. Examples: ["2:255"], ["18:10-20", "67:2"].'
       ),
-    includeContext: z
-      .boolean()
-      .optional()
-      .default(false)
-      .describe(
-        "Whether to include surrounding verses for context. Useful for understanding the full passage."
-      ),
-    contextWindow: z
+    contextVerses: z
       .number()
-      .optional()
-      .default(5)
+      .int()
+      .min(0)
+      .max(10)
       .describe(
-        "Number of verses before and after to include when includeContext is true. Default is 5. Will respect Surah boundaries."
+        "How many surrounding verses to add before and after each single-verse reference. Use 0 for none, 3-5 to understand the passage. Ignored for ranges."
       ),
   }),
 
-  execute: async ({ references, includeContext, contextWindow }) => {
-    // Normalize to array
-    const refArray = Array.isArray(references) ? references : [references];
+  execute: async ({ references, contextVerses }) => {
+    const refArray = references;
+    const contextWindow = contextVerses;
+    const includeContext = contextVerses > 0;
 
     if (refArray.length === 0) {
       return {
@@ -72,7 +59,7 @@ export const getQuranByReference = tool({
       if (!parsed) {
         errors.push({
           reference: ref,
-          error: `Invalid reference format: "${ref}". Expected format: "Surah:Ayah" (e.g., "2:255") or "Surah:Start-End" (e.g., "2:10-20")`,
+          error: `Could not read "${ref}". ${REFERENCE_FORMAT_HINT}`,
         });
         continue;
       }
@@ -216,7 +203,7 @@ export const getQuranByReference = tool({
       return {
         success: false,
         errors,
-        message: "Failed to fetch any references. See errors for details.",
+        message: `Failed to fetch any references. See errors, fix the references and retry once. ${REFERENCE_FORMAT_HINT}`,
       };
     }
 

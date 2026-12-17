@@ -1360,3 +1360,44 @@ export function endVoiceSession(sessionId: string) {
       console.error("Failed to end voice session:", err)
     );
 }
+
+/**
+ * Tafsir passages that cover any ayah in [startAyah, endAyah] of a surah.
+ * Passages often span several ayahs (e.g. 2:1-5), so one passage can cover many requests.
+ */
+export async function getTafsirPassages({
+  surahNumber,
+  startAyah,
+  endAyah,
+  source = "ibn-kathir-en",
+}: {
+  surahNumber: number;
+  startAyah: number;
+  endAyah: number;
+  source?: string;
+}) {
+  "use cache";
+  cacheLife("max");
+
+  try {
+    const { tafsirEntry } = await import("./schema");
+
+    return await db
+      .select()
+      .from(tafsirEntry)
+      .where(
+        and(
+          eq(tafsirEntry.source, source),
+          eq(tafsirEntry.surahNumber, surahNumber),
+          lte(tafsirEntry.fromAyah, endAyah),
+          gte(tafsirEntry.toAyah, startAyah)
+        )
+      )
+      .orderBy(asc(tafsirEntry.fromAyah));
+  } catch (_error) {
+    throw new ChatSDKError(
+      "bad_request:database",
+      "Failed to get tafsir passages"
+    );
+  }
+}

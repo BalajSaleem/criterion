@@ -23,6 +23,7 @@ import { PreviewAttachment } from "./preview-attachment";
 import { QuranVerses } from "./quran-verses";
 import { QuranReference } from "./quran-reference";
 import { HadithNarrations } from "./hadith-narrations";
+import { TafsirCommentary } from "./tafsir-commentary";
 
 const PurePreviewMessage = ({
   chatId,
@@ -228,6 +229,31 @@ const PurePreviewMessage = ({
                         output={
                           !part.errorText && part.output ? (
                             <QuranReference output={part.output as any} />
+                          ) : null
+                        }
+                      />
+                    )}
+                  </ToolContent>
+                </Tool>
+              );
+            }
+
+            if (type === "tool-getTafsir") {
+              const { toolCallId, state } = part;
+
+              return (
+                <Tool defaultOpen={false} key={toolCallId}>
+                  <ToolHeader state={state} type="tool-getTafsir" />
+                  <ToolContent>
+                    {(state === "input-available" ||
+                      state === "output-available") &&
+                      part.input && <ToolInput input={part.input} />}
+                    {state === "output-available" && (
+                      <ToolOutput
+                        errorText={part.errorText}
+                        output={
+                          !part.errorText && part.output ? (
+                            <TafsirCommentary output={part.output} />
                           ) : null
                         }
                       />

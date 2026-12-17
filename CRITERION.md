@@ -1,6 +1,6 @@
 # Criterion - System Documentation
 
-**AI-powered Islamic knowledge assistant (Da'i) with Quran + Hadith RAG**
+**AI-powered Islamic knowledge assistant (Da'i) with Quran + Hadith RAG, plus Tafsir Ibn Kathir by verse**
 
 ---
 
@@ -13,6 +13,7 @@ Help people understand Islam through authentic sources using natural language qu
 - **Dual-source tool based rag RAG**: 6,236 Quran verses + 33,339 Hadiths with vector search
 - **Contextual**: Top Quran results include ±2 surrounding verses
 - **Authentic**: Defaults to Sahih (most reliable) hadiths
+- **Tafsir (third source)**: Tafsir Ibn Kathir looked up by verse when an answer needs depth
 - **Accurate**: Every response cites real sources with hyperlinks
 - **Voice-enabled**: Natural conversation via OpenAI Realtime API at `/speak`
 
@@ -79,7 +80,7 @@ User speaks question
 ```
 app/(chat)/api/chat/route.ts     # Main chat endpoint (POST/DELETE)
   └─ streamText()                # Vercel AI SDK streaming
-      ├─ Tools: queryQuran, queryHadith, requestSuggestions
+      ├─ Tools: queryQuran, queryHadith, getQuranByReference, getTafsir
       ├─ Multi-step: stepCountIs(2)
       └─ Output: JsonToSseTransformStream → SSE to client
 
@@ -124,7 +125,12 @@ lib/ai/embeddings.ts             # Core RAG logic
 
 lib/ai/tools/
   ├─ query-quran.ts              # Quran tool definition (Zod schema)
-  └─ query-hadith.ts             # Hadith tool definition (with grade filter)
+  ├─ query-hadith.ts             # Hadith tool definition (with grade filter)
+  ├─ get-quran-by-reference.ts   # Exact verse lookup ({references: string[], contextVerses})
+  └─ get-tafsir.ts               # Tafsir Ibn Kathir by verse ({references: string[]}, 1-3 refs)
+
+lib/quran-reference-parser.ts    # Forgiving parser: "2:255", "2.255", "Al-Baqarah 2:255", "Surah 2, verse 255", "2:255-257"
+lib/tafsir.ts                    # Excerpt rule: ≤1,000 words to the model (start + end of long passages)
 ```
 
 ### Key Functions
@@ -140,6 +146,8 @@ lib/ai/tools/
 
 - `queryQuran` → Top 7 verses for RAG, top 3 with ±2 context (400-600 tokens)
 - `queryHadith` → Top 3 hadiths, with grade/collection filters
+- `getQuranByReference` → Exact verses; flat, required params so models call it reliably
+- `getTafsir` → Ibn Kathir passages covering the verses (≤3 passages). The model gets an English excerpt capped at 1,000 words via `toModelOutput` (Arabic quotes and verse text dropped, long passages keep start + end); the UI card shows the full passage and links to quran.com
 
 **Search API:**
 
@@ -171,6 +179,7 @@ lib/ai/tools/
 
 - `QuranVerses` - Displays verses with ±2 context, links to Quran.com
 - `HadithNarrations` - Displays hadiths with grade badges, collapsible narrator chains, links to Sunnah.com
+- `TafsirCommentary` - Displays full tafsir passages with headings, links to quran.com
 
 **Quran Page Components:** (Shared between Surah and Verse pages)
 
@@ -224,6 +233,7 @@ lib/topics.ts                    # Topic definitions & queries
 ## 5. Data
 
 **Quran:** 6,236 verses (Arabic + English master, Slovak translation)  
+**Tafsir:** Ibn Kathir (abridged, English) from QUL, 1,902 passages covering all 6,236 verses, in `TafsirEntry` (no embeddings; lookup by surah + ayah range)
 **Hadith:** 33,339 narrations from Bukhari (7,558), Muslim (2,920), Tirmidhi (3,951), Abu Dawud (5,274), an-Nasa'i (5,766), Ibn Majah (4,345), Al-Adab al-Mufrad (1,185), Shama'il (402), Nawawi40 (42), Riyadussalihin (1,896)
 
 **Multilingual Support:**
@@ -236,6 +246,7 @@ lib/topics.ts                    # Topic definitions & queries
 pnpm ingest:quran          # English master (~10 min)
 pnpm ingest:quran:slovak   # Slovak translation (~5 min)
 pnpm ingest:hadith         # ~20 min
+pnpm ingest:tafsir         # <1 min, re-runnable (replaces rows); `pnpm build` runs it with --if-missing
 ```
 
 ---
@@ -258,6 +269,9 @@ pnpm test:multilingual   # Test language queries
 
 pnpm clear:hadith     # Clear Hadith data
 pnpm ingest:hadith    # Load Hadith + embeddings
+python3 scripts/convert-tafsir.py <qul.db>  # QUL SQLite → data/tafsir-ibn-kathir-en.json
+pnpm ingest:tafsir    # Load tafsir passages (replaces existing rows)
+pnpm test:tafsir      # Parser + excerpt checks
 pnpm reembed prepare  # Re-embed all into staging tables (after a model change)
 pnpm reembed apply    # Swap staging vectors in (run as the new code goes live)
 ```
@@ -281,8 +295,9 @@ streamText({
     "queryQuran",
     "queryHadith",
     "getQuranByReference",
+    "getTafsir",
   ],
-  tools: { queryQuran, queryHadith, getQuranByReference, requestSuggestions },
+  tools: { queryQuran, queryHadith, getQuranByReference, getTafsir },
 });
 ```
 
