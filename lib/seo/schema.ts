@@ -223,7 +223,7 @@ export const softwareApplicationSchema = {
   },
   featureList: [
     'Search 6,236 Quranic verses',
-    'Search 31,752 authentic Hadiths from 8 collections',
+    'Search 33,339 authentic Hadiths from 10 collections',
     'AI-powered Islamic guidance',
     'Multilingual support (English, Slovak)',
     'Authentic source citations',

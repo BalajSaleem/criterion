@@ -292,7 +292,7 @@ Once connected, you can ask your AI assistant:
 - **Transport:** Streamable HTTP (MCP over HTTP)
 - **Deployment:** Vercel Functions with Fluid Compute
 - **Database:** PostgreSQL + pgvector (HNSW indexes)
-- **Embeddings:** Google Gemini text-embedding-004 (768 dimensions)
+- **Embeddings:** Google Gemini Embedding 2 (768 dimensions)
 - **Search:** Cosine similarity with Reciprocal Rank Fusion
 
 ### Data Sources

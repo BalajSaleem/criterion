@@ -115,7 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: topic.priority,
   }));
 
-  // All hadith pages (31,752 total across 8 collections)
+  // All hadith pages (33,339 total across 10 collections)
   const hadithPages: MetadataRoute.Sitemap = [];
   for (const collection of COLLECTION_METADATA) {
     const stats = await getCollectionStats(collection.slug);

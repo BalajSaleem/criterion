@@ -9,7 +9,7 @@ Criterion is an AI-powered Islamic Da'i (guide) chatbot built with Next.js 16, f
 **Core Pattern**: User query → LLM tool selection → Vector search → Context enhancement → Response with citations
 
 - **Frontend**: Next.js 16 App Router, React 19, Tailwind CSS, real-time SSE streaming
-- **AI Stack**: XAI Grok 4 (chat + reasoning), Google Gemini text-embedding-004 (768 dims), Vercel AI SDK
+- **AI Stack**: XAI Grok 4 (chat + reasoning), Google Gemini Embedding 2 (768 dims), Vercel AI SDK
 - **Database**: PostgreSQL + pgvector (HNSW indexes), Drizzle ORM
 - **Key Components**: Tool-based RAG, semantic search, multilingual reading (English + Slovak), shareable URLs
 

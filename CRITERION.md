@@ -10,7 +10,7 @@ Help people understand Islam through authentic sources using natural language qu
 
 **What makes us different:**
 
-- **Dual-source tool based rag RAG**: 6,236 Quran verses + 31,752 Hadiths with hybrid (keyword + vector) search
+- **Dual-source tool based rag RAG**: 6,236 Quran verses + 33,339 Hadiths with vector search
 - **Contextual**: Top Quran results include ±2 surrounding verses
 - **Authentic**: Defaults to Sahih (most reliable) hadiths
 - **Accurate**: Every response cites real sources with hyperlinks
@@ -26,7 +26,7 @@ Help people understand Islam through authentic sources using natural language qu
 User asks question
   → Vercel AI SDK streamText with tools
   → LLM autonomously calls queryQuran or queryHadith
-  → Hybrid RAG search (vector + keyword)
+  → Vector RAG search
   → LLM generates grounded answer
   → Stream response + citations to UI
 ```
@@ -54,7 +54,7 @@ User speaks question
 
 - **Quran (RAG)**: Vector search → top 7 → add ±2 context verses for top 3
 - **Quran (Search UI)**: Vector search → top 20 → add ±2 context verses for top 3
-- **Hadith**: Vector + Keyword → RRF merge → top 3 (with grade filtering)
+- **Hadith**: Vector search → top 3 (with grade filtering)
 
 ---
 
@@ -64,7 +64,7 @@ User speaks question
 - **AI SDK**: Vercel AI SDK (streamText, tool calling, multi-step agents)
 - **LLM**: Meta Muse Ember 1.1 via AI Gateway (`meta/muse-ember-1.1`) for chat, reasoning and titles
 - **Voice**: OpenAI Realtime API (gpt-4o-realtime-preview-2024-12-17, WebRTC)
-- **Embeddings**: Gemini gemini-embedding-001 via AI Gateway (768-dim, RETRIEVAL_QUERY task type)
+- **Embeddings**: Gemini Embedding 2 via AI Gateway (768-dim, query/document text prefixes; chosen with `pnpm eval:embeddings`)
 - **Database**: PostgreSQL + pgvector (HNSW index), Drizzle ORM
 - **Streaming**: Server-Sent Events (SSE) with `JsonToSseTransformStream`
 
@@ -118,10 +118,9 @@ lib/ai/voice-system-prompt.ts    # Voice-optimized system prompt
 
 ```
 lib/ai/embeddings.ts             # Core RAG logic
-  ├─ generateEmbedding()         # Gemini RETRIEVAL_QUERY embeddings
+  ├─ generateEmbedding()         # Gemini Embedding 2 query embeddings
   ├─ findRelevantVerses()        # Quran vector search + context
-  ├─ findRelevantHadiths()       # Hybrid search (vector + keyword)
-  └─ reciprocalRankFusion()      # RRF merge algorithm
+  └─ findRelevantHadiths()       # Vector search + grade/collection filters
 
 lib/ai/tools/
   ├─ query-quran.ts              # Quran tool definition (Zod schema)
@@ -132,9 +131,9 @@ lib/ai/tools/
 
 **Embedding & Search:**
 
-- `generateEmbedding(text)` → Creates 768-dim vector (Gemini RETRIEVAL_QUERY)
+- `generateEmbedding(text)` → Creates 768-dim query vector (Gemini Embedding 2)
 - `findRelevantVerses(query, limit?)` → Vector search + ±2 context verses (default: 7, search UI: 20)
-- `findRelevantHadiths(query, opts)` → Hybrid search with RRF merge
+- `findRelevantHadiths(query, opts)` → Vector search with grade/collection filters
 - `reciprocalRankFusion(resultSets, k=60)` → Merges ranked lists
 
 **Tool Definitions:**
@@ -146,7 +145,7 @@ lib/ai/tools/
 
 - `/search/api?q=query` → Returns 20 verses (vs 7 for RAG), same ±2 context for top 3
 - `/hadith/search/api?q=query&collections=bukhari,muslim&grade=sahih-only` → Returns 15 hadiths with filters
-  - Collections: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, nawawi40, riyadussalihin (optional, defaults to all)
+  - Collections: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, adab, shamail, nawawi40, riyadussalihin (optional, defaults to all)
   - Grade: sahih-only (default), sahih-and-hasan, all
 
 **Shareable URLs:**
@@ -225,7 +224,7 @@ lib/topics.ts                    # Topic definitions & queries
 ## 5. Data
 
 **Quran:** 6,236 verses (Arabic + English master, Slovak translation)  
-**Hadith:** 31,752 narrations from Bukhari (7,558), Muslim (2,920), Tirmidhi (3,951), Abu Dawud (5,274), an-Nasa'i (5,766), Ibn Majah (4,345), Nawawi40 (42), Riyadussalihin (1,896)
+**Hadith:** 33,339 narrations from Bukhari (7,558), Muslim (2,920), Tirmidhi (3,951), Abu Dawud (5,274), an-Nasa'i (5,766), Ibn Majah (4,345), Al-Adab al-Mufrad (1,185), Shama'il (402), Nawawi40 (42), Riyadussalihin (1,896)
 
 **Multilingual Support:**
 
@@ -259,6 +258,8 @@ pnpm test:multilingual   # Test language queries
 
 pnpm clear:hadith     # Clear Hadith data
 pnpm ingest:hadith    # Load Hadith + embeddings
+pnpm reembed prepare  # Re-embed all into staging tables (after a model change)
+pnpm reembed apply    # Swap staging vectors in (run as the new code goes live)
 ```
 
 ---
@@ -289,21 +290,17 @@ streamText({
 
 ```typescript
 // lib/ai/embeddings.ts
-const embeddingModel = gateway.embeddingModel("google/gemini-embedding-001");
+const embeddingModel = gateway.embeddingModel("google/gemini-embedding-2");
 const context_window = 2;              // ±2 verses for Quran context
 const similarityThreshold = 0.3;       // 30% minimum similarity
 
-// Task type: RETRIEVAL_QUERY (optimized for semantic search)
-providerOptions: {
-  google: {
-    taskType: "RETRIEVAL_QUERY",
-  }
-}
+// 768 dims; queries prefixed "task: search result | query: ",
+// documents "title: none | text: " (Gemini Embedding 2 ignores taskType)
 
 // Search limits:
 // - Quran RAG: top 7 results, top 3 with ±2 context (~400-600 tokens)
 // - Quran Search UI: top 20 results, top 3 with ±2 context
-// - Hadith: top 10 candidates each (vector + keyword), RRF merge → top 3
+// - Hadith: vector search with grade/collection filters → top 3
 ```
 
 ### Environment Variables
@@ -363,39 +360,15 @@ createUIMessageStream({
 - ✅ Multi-source: Can call multiple tools (Quran + Hadith)
 - ✅ Conversation-aware: Maintains context across tool calls
 
-### Hybrid RAG Search Strategy
-
-**Vector Search (Semantic):**
+### RAG Search Strategy
 
 ```typescript
 const similarity = sql`1 - (${cosineDistance(embedding, queryEmbedding)})`;
-// Returns: verses semantically similar to query
 ```
 
-- Captures meaning, intent, conceptual matches
-- Works for paraphrased questions
-- Example: "afterlife" matches "Day of Judgment"
-
-**Keyword Search (Lexical):**
-
-```typescript
-const textRank = sql`ts_rank(searchVector, plainto_tsquery('english', ${query}))`;
-// Returns: hadiths with exact keyword matches
-```
-
-- Captures specific terms, names, phrases
-- Critical for proper nouns (e.g., "Abu Bakr", "Laylat al-Qadr")
-- Complements vector search for Arabic transliterations
-
-**Reciprocal Rank Fusion (RRF):**
-
-```typescript
-score = sum(1 / (rank + k)) across all result lists
-```
-
-- Merges vector + keyword results without score normalization issues
-- `k=60` balances top-ranked vs lower-ranked items
-- **Result**: Best of both semantic + lexical worlds
+- Vector search only (pgvector HNSW, cosine), for both Quran and Hadith
+- Hadith adds collection and grade filters; `searchVector` (tsvector) exists but is unused
+- Measure retrieval changes with `pnpm eval:embeddings` (labeled queries in `scripts/eval/`)
 
 ---
 
@@ -485,7 +458,6 @@ volume = sqrt(sum((sample - 128)² / 128²) / samples);
 ## 10. Key Decisions
 
 **Why ±2 context verses?** Balance between context quality and token usage (600 tokens vs 1,500)  
-**Why hybrid search for Hadith?** Arabic terms and proper names need exact matching (+49% improvement)  
 **Why default Sahih-only?** Islamic scholarship prioritizes authenticity  
 **Why server-side rendering for search?** Instant results, SEO-friendly, shareable URLs with proper previews  
 **Why topic pages?** Target high-volume keywords (300K+ searches/month) with zero content writing  

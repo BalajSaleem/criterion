@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Developer API - Criterion",
   description:
-    "Access Quran and Hadith search through the API. Semantic search powered by AI, supporting 6,236 verses and 31,752 authentic hadiths from 8 major collections.",
+    "Access Quran and Hadith search through the API. Semantic search powered by AI, supporting 6,236 verses and 33,339 authentic hadiths from 10 major collections.",
   openGraph: {
     title: "Developer API - Criterion",
     description:
@@ -20,7 +20,7 @@ export default function APIPage() {
         <div className="mb-12">
           <h1 className="text-4xl font-bold mb-4">Developer API</h1>
           <p className="text-xl text-muted-foreground mb-6">
-            Access authentic Islamic knowledge through our Criterion's API. Use the APIs to find relevant verses and hadiths for any topic. Our semantic similarity search understands the meaning and intent of your queries, matching conceptually similar content even when exact words differ—search 6,236 Quran verses and 31,752 authentic hadiths from 8 major collections with AI-powered precision.
+            Access authentic Islamic knowledge through our Criterion's API. Use the APIs to find relevant verses and hadiths for any topic. Our semantic similarity search understands the meaning and intent of your queries, matching conceptually similar content even when exact words differ—search 6,236 Quran verses and 33,339 authentic hadiths from 10 major collections with AI-powered precision.
           </p>
           
           {/* Try Live Links */}
@@ -176,7 +176,7 @@ data = response.json()`}
               <code className="text-lg font-mono">/api/v1/hadith/search</code>
             </div>
             <p className="text-muted-foreground mb-4">
-              Semantic Similarity search across 31,752 authentic hadiths from 8 major collections
+              Semantic Similarity search across 33,339 authentic hadiths from 10 major collections
             </p>
 
             <h4 className="font-semibold mb-2">Parameters</h4>
@@ -186,7 +186,7 @@ data = response.json()`}
               </li>
               <li>
                 <code className="bg-muted px-2 py-1 rounded">collections</code>{" "}
-                <span className="text-muted-foreground">optional</span> - bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, nawawi40, riyadussalihin (comma-separated)
+                <span className="text-muted-foreground">optional</span> - bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, adab, shamail, nawawi40, riyadussalihin (comma-separated)
               </li>
               <li>
                 <code className="bg-muted px-2 py-1 rounded">grade</code>{" "}
@@ -279,7 +279,7 @@ data = response.json()`}
             <div className="flex items-start gap-2">
               <span className="text-primary">▸</span>
               <div>
-                <strong>Embeddings:</strong> Google Gemini text-embedding-004 (768-dim)
+                <strong>Embeddings:</strong> Google Gemini Embedding 2 (768-dim)
               </div>
             </div>
             <div className="flex items-start gap-2">

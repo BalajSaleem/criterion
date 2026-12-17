@@ -17,6 +17,8 @@ NAMES = {
     "nasai": "Sunan an-Nasa'i",
     "ibnmajah": "Sunan Ibn Majah",
     "malik": "Muwatta Malik",
+    "adab": "Al-Adab Al-Mufrad",
+    "shamail": "Shama'il Muhammadiyah",
 }
 GRADED_BY = {"nasai": "Darussalam", "ibnmajah": "Darussalam"}
 
@@ -89,6 +91,9 @@ def normalize_grade(raw):
     g = (raw or "").lower().replace("’", "'").replace("`", "'")
     if not g.strip():
         return ""
+    m = re.search(r"wal-?had[iī]th (\w+)", g)  # "Sanad Da'if wal-Hadith Hasan"
+    if m:
+        g = m.group(1)
     if "maudu" in g or "fabricated" in g:
         return "Maudu'"
     if re.search(r"da.?if", g):
@@ -123,6 +128,7 @@ def convert(rows, collection):
         if not number or not english:
             continue
         narrator, english = split_narrator(english)
+        english = re.sub(r"\s*\n\s*", " ", english)  # undo hard line wraps
         url_number = number.split(",")[0].replace(" ", "")
         chapter = clean_english(r["englishBabName"])
         out.append({

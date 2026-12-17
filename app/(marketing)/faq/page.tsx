@@ -5,7 +5,7 @@ const faqs = [
   {
     question: "What is Criterion?",
     answer:
-      "Criterion is an open-source AI-powered assistant that helps you understand Islam through authentic sources. We use advanced semantic search across 6,236 Quran verses and 31,752 authentic Hadiths from 8 major collections to provide accurate, contextual answers to your questions about Islamic teachings.",
+      "Criterion is an open-source AI-powered assistant that helps you understand Islam through authentic sources. We use advanced semantic search across 6,236 Quran verses and 33,339 authentic Hadiths from 10 major collections to provide accurate, contextual answers to your questions about Islamic teachings.",
   },
   {
     question: "Is the information authentic?",

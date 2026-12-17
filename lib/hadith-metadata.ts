@@ -102,6 +102,32 @@ export const COLLECTION_METADATA: CollectionMetadata[] = [
     only Sahih narrations by default.`,
   },
   {
+    slug: 'adab',
+    name: 'Al-Adab Al-Mufrad',
+    arabicName: 'الأدب المفرد',
+    compiler: 'Imam Muhammad al-Bukhari',
+    description: 'Imam Bukhari\'s collection on manners, character and good conduct',
+    totalHadiths: 1185,
+    authenticityLevel: 'high',
+    about: `Al-Adab al-Mufrad (The Book of Manners) was compiled by Imam Muhammad al-Bukhari
+    (810-870 CE), the compiler of Sahih al-Bukhari. Its 1,185 narrations focus on character and
+    conduct: honouring parents, kinship, neighbours, kindness, greetings and everyday manners.
+    Unlike his Sahih, it includes narrations of different grades, so each hadith carries its grade.`,
+  },
+  {
+    slug: 'shamail',
+    name: "Shama'il Muhammadiyah",
+    arabicName: 'الشمائل المحمدية',
+    compiler: 'Imam Abu Isa at-Tirmidhi',
+    description: 'A description of the Prophet\'s appearance, character and daily life',
+    totalHadiths: 402,
+    authenticityLevel: 'high',
+    about: `Shama'il Muhammadiyah was compiled by Imam Muhammad ibn Isa at-Tirmidhi (824-892 CE),
+    the compiler of Jami' at-Tirmidhi. Its 402 narrations describe the Prophet Muhammad ﷺ: his
+    appearance, clothing, food, speech, worship, humility and manners. Narrations are of different
+    grades, so each hadith carries its grade.`,
+  },
+  {
     slug: 'nawawi40',
     name: '40 Hadith Nawawi',
     arabicName: 'الأربعون النووية',
@@ -138,6 +164,8 @@ export const HADITH_COLLECTIONS = [
   'abudawud',
   'nasai',
   'ibnmajah',
+  'adab',
+  'shamail',
   'nawawi40',
   'riyadussalihin',
 ] as const;

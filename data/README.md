@@ -7,7 +7,7 @@ This directory contains the source data for Criterion's Islamic knowledge base, 
 **Total Dataset Size:**
 
 - **Quran**: 6,236 verses (English + Slovak translations)
-- **Hadith Collections**: 31,752 narrations across 8 major collections
+- **Hadith Collections**: 33,339 narrations across 10 major collections
 - **Combined**: 27,877 Islamic text entries with embeddings
 
 ## 📖 Quran Data Files
@@ -81,9 +81,9 @@ Structured hadith data with full metadata for RAG ingestion:
 - Exported: October 12, 2025
 - Similar structure to Bukhari with slight field variations
 
-#### **`nasai-full.json`** / **`ibnmajah-full.json`** - Sunan an-Nasa'i, Sunan Ibn Majah
+#### **`nasai`**, **`ibnmajah`**, **`adab`**, **`shamail`** `-full.json` - Sunan an-Nasa'i, Sunan Ibn Majah, Al-Adab Al-Mufrad, Shama'il Muhammadiyah
 
-- **5,766** and **4,345 hadiths**, with Darussalam grades
+- **5,766**, **4,345**, **1,185** and **402 hadiths**, graded
 - Converted from the sunnah.com `HadithTable.sql.gz` dump with `scripts/convert-sunnah-dump.py`
 - No book names in the dump (chapter names only)
 
@@ -117,7 +117,7 @@ pnpm ingest:hadith
 **Ingestion Process:**
 
 1. Parses text/JSON files
-2. Generates 768-dimensional embeddings via Google Gemini `text-embedding-004`
+2. Generates 768-dimensional embeddings via Google Gemini Embedding 2
 3. Stores in PostgreSQL with pgvector HNSW indexes
 4. Enables semantic search for RAG retrieval
 
@@ -134,7 +134,7 @@ surah_number|verse_number|verse_text
 
 ```typescript
 {
-  collection: string,           // "bukhari" | "muslim" | "tirmidhi" | "abudawud" | "nasai" | "ibnmajah" | "nawawi40" | "riyadussalihin"
+  collection: string,           // "bukhari" | "muslim" | "tirmidhi" | "abudawud" | "nasai" | "ibnmajah" | "adab" | "shamail" | "nawawi40" | "riyadussalihin"
   hadith_number: number,         // Global hadith ID
   reference: string,             // Human-readable citation
   english_text: string,          // Full hadith text in English
@@ -184,8 +184,8 @@ surah_number|verse_number|verse_text
 
 ### Embedding Quality
 
-- Model: Google Gemini `text-embedding-004` (768 dimensions)
-- Task type: `RETRIEVAL_QUERY` for semantic search optimization
+- Model: Google Gemini Embedding 2 (768 dimensions)
+- Queries and documents use Gemini Embedding 2 text prefixes (see `lib/ai/embeddings.ts`)
 - Indexes: HNSW (Hierarchical Navigable Small World) for fast vector similarity
 
 ## 🚨 Important Notes

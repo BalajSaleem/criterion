@@ -1,6 +1,6 @@
 # Criterion API Documentation
 
-Access authentic Islamic knowledge through Criterion's API. Search 6,236 Quran verses and 31,752 authentic hadiths from 8 major collections with AI-powered semantic search.
+Access authentic Islamic knowledge through Criterion's API. Search 6,236 Quran verses and 33,339 authentic hadiths from 10 major collections with AI-powered semantic search.
 
 ## Integration Options
 
@@ -164,14 +164,14 @@ curl "https://criterion.life/api/v1/quran/search?q=patience&limit=5"
 
 **`GET /api/v1/hadith/search`**
 
-Semantic similarity search across 31,752 authentic hadiths from 8 major collections.
+Semantic similarity search across 33,339 authentic hadiths from 10 major collections.
 
 #### Parameters
 
 | Parameter     | Type   | Required | Description                                                           |
 | ------------- | ------ | -------- | --------------------------------------------------------------------- |
 | `q`           | string | Yes      | Search query (1-500 chars)                                            |
-| `collections` | string | No       | Comma-separated: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, nawawi40, riyadussalihin |
+| `collections` | string | No       | Comma-separated: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, adab, shamail, nawawi40, riyadussalihin |
 | `grade`       | string | No       | sahih-only (default), sahih-and-hasan, all                            |
 | `limit`       | number | No       | Number of results (1-15, default: 5)                       |
 
@@ -225,7 +225,7 @@ curl "https://criterion.life/api/v1/hadith/search?q=charity&collections=bukhari,
 
 ### 🔍 Semantic Search
 
-Powered by Google Gemini text-embedding-004 (768 dimensions) for meaning-based results that understand intent, not just keywords.
+Powered by Google Gemini Embedding 2 (768 dimensions) for meaning-based results that understand intent, not just keywords.
 
 ### 📖 Context-Aware
 
@@ -247,7 +247,7 @@ Rate limit headers are included in all responses. Need higher limits? Contact us
 
 ## Technology Stack
 
-- **Embeddings:** Google Gemini text-embedding-004 (768-dim)
+- **Embeddings:** Google Gemini Embedding 2 (768-dim)
 - **Database:** PostgreSQL + pgvector with HNSW indexes
 - **Vector Search:** Cosine similarity
 - **Keyword Search:** PostgreSQL ts_rank

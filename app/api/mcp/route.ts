@@ -6,7 +6,7 @@
  *
  * Tools provided:
  * - search_quran: Semantic search across 6,236 Quran verses
- * - search_hadith: Semantic search across 31,752 authentic Hadiths from 8 collections
+ * - search_hadith: Semantic search across 33,339 authentic Hadiths from 10 collections
  * - get_verse: Retrieve specific verse by reference
  *
  * Usage:
@@ -51,7 +51,7 @@ const handler = createMcpHandler(
     // Tool 2: Search Hadith collections
     server.tool(
       'search_hadith',
-      'Search 31,752 authentic Hadith narrations from 8 major collections: Sahih Bukhari, Sahih Muslim, Jami` at-Tirmidhi, Sunan Abi Dawud, Sunan an-Nasa\'i, Sunan Ibn Majah, 40 Hadith Nawawi, and Riyad as-Salihin. Filter by collection and authenticity grade. Use this for questions about Prophet Muhammad\'s teachings and practices.',
+      'Search 33,339 authentic Hadith narrations from 10 major collections: Sahih Bukhari, Sahih Muslim, Jami` at-Tirmidhi, Sunan Abi Dawud, Sunan an-Nasa\'i, Sunan Ibn Majah, Al-Adab Al-Mufrad, Shama\'il Muhammadiyah, 40 Hadith Nawawi, and Riyad as-Salihin. Filter by collection and authenticity grade. Use this for questions about Prophet Muhammad\'s teachings and practices.',
       {
         query: z
           .string()
@@ -62,7 +62,7 @@ const handler = createMcpHandler(
           .string()
           .optional()
           .describe(
-            'Comma-separated collection names: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, nawawi40, riyadussalihin (leave empty for all)',
+            'Comma-separated collection names: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, adab, shamail, nawawi40, riyadussalihin (leave empty for all)',
           ),
         grade: z
           .enum(['sahih-only', 'sahih-and-hasan', 'all'])

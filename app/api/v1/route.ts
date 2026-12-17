@@ -27,7 +27,7 @@ export async function GET() {
       },
       data: {
         quran_verses: 6236,
-        hadiths: 31752,
+        hadiths: 33339,
         collections: [
           "Sahih Bukhari",
           "Sahih Muslim",

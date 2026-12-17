@@ -20,46 +20,37 @@ import {
 } from "@/lib/db/schema";
 import { PerformanceTimer, timeAsync } from "@/lib/monitoring/performance";
 
-// Using Gemini gemini-embedding-001 via AI Gateway (768 dimensions)
-// Using RETRIEVAL_QUERY task type for all embeddings
-const embeddingModel = gateway.embeddingModel("google/gemini-embedding-001");
+// Gemini Embedding 2 via AI Gateway, 768 dimensions.
+// It ignores taskType; queries and documents are marked with text prefixes
+// instead. Pick the model with `pnpm eval:embeddings`.
+const embeddingModel = gateway.embeddingModel("google/gemini-embedding-2");
+const providerOptions = { google: { outputDimensionality: 768 } };
 const context_window = 2; // ±2 verses for context
 
+const clean = (text: string) => text.replaceAll("\n", " ").trim();
+
 /**
- * Generate embedding for a single text
- * Always uses RETRIEVAL_QUERY task type
+ * Embed a search query (user question)
  */
 export async function generateEmbedding(text: string): Promise<number[]> {
-  const input = text.replaceAll("\n", " ").trim();
   const { embedding } = await embed({
     model: embeddingModel,
-    value: input,
-    providerOptions: {
-      google: {
-        taskType: "RETRIEVAL_QUERY",
-        outputDimensionality: 768,
-      },
-    },
+    value: `task: search result | query: ${clean(text)}`,
+    providerOptions,
   });
   return embedding;
 }
 
 /**
- * Generate embeddings for multiple texts (batch)
- * Always uses RETRIEVAL_QUERY task type
+ * Embed documents (verses, hadiths) for storage, in one batch
  */
 export async function generateEmbeddings(
   texts: string[]
 ): Promise<Array<{ embedding: number[]; content: string }>> {
   const { embeddings } = await embedMany({
     model: embeddingModel,
-    values: texts,
-    providerOptions: {
-      google: {
-        taskType: "RETRIEVAL_QUERY",
-        outputDimensionality: 768,
-      },
-    },
+    values: texts.map((t) => `title: none | text: ${clean(t)}`),
+    providerOptions,
   });
   return embeddings.map((e, i) => ({ content: texts[i], embedding: e }));
 }
@@ -99,7 +90,7 @@ async function getContextVerses(
 export async function findRelevantVerses(userQuery: string, limit: number = 7) {
   const timer = new PerformanceTimer("quran:search-total");
 
-  // 1. Embed the user's question (using RETRIEVAL_QUERY task type)
+  // 1. Embed the user's question
   const queryEmbedding = await timeAsync(
     "quran:generate-embedding",
     () => generateEmbedding(userQuery),

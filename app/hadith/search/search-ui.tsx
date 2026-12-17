@@ -131,7 +131,7 @@ export function HadithSearchUI({
               Search Authentic Hadith
             </h1>
             <p className="text-zinc-500 text-lg mb-6">
-              Explore 31,752 hadiths from 8 major collections using semantic search
+              Explore 33,339 hadiths from 10 major collections using semantic search
             </p>
 
             {/* Browse Link */}

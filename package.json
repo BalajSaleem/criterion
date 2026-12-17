@@ -21,16 +21,14 @@
     "clear:quran": "npx tsx scripts/clear-quran-data.ts",
     "ingest:quran": "npx tsx scripts/ingest-quran.ts",
     "ingest:quran:slovak": "npx tsx scripts/ingest-quran-slovak.ts",
-    "reembed:quran": "npx tsx scripts/reembed-quran.ts",
     "update:quran:sahih": "npx tsx scripts/update-quran-sahih-international.ts",
     "verify:quran:sahih": "npx tsx scripts/verify-sahih-international.ts",
     "test:quran": "npx tsx scripts/test-quran-search.ts",
     "test:multilingual": "npx tsx scripts/test-multilingual-queries.ts",
-    "test:embeddings": "npx tsx scripts/test-embeddings-comparison.ts",
     "eval:embeddings": "npx tsx scripts/eval-embeddings.ts",
     "clear:hadith": "npx tsx scripts/clear-hadith-data.ts",
     "ingest:hadith": "npx tsx scripts/ingest-hadith.ts",
-    "reembed:hadith": "npx tsx scripts/reembed-hadith.ts",
+    "reembed": "npx tsx scripts/reembed.ts",
     "test": "export PLAYWRIGHT=True && pnpm exec playwright test"
   },
   "dependencies": {

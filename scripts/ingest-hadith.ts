@@ -34,7 +34,12 @@ type HadithCollection = {
   hadiths: HadithData[];
 };
 
-const HADITH_FILES = ["nasai-full.json", "ibnmajah-full.json"];
+const HADITH_FILES = [
+  "nasai-full.json",
+  "ibnmajah-full.json",
+  "adab-full.json",
+  "shamail-full.json",
+];
 
 function parseHadithFile(filePath: string): HadithCollection {
   console.log(`📖 Reading ${path.basename(filePath)}...`);

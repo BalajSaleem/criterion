@@ -6,7 +6,7 @@ import { getCollectionName, HADITH_COLLECTIONS } from "@/lib/hadith-metadata";
 export const queryHadith = tool({
   description: `Search authentic Hadith (sayings and actions of Prophet Muhammad ﷺ) for Islamic guidance.
   Uses semantic vector search to find the most relevant hadiths.
-  Returns top most relevant hadiths from major collections (Bukhari, Muslim, Tirmidhi, Abu Dawud, an-Nasa'i, Ibn Majah, Nawawi40, Riyadussalihin).
+  Returns top most relevant hadiths from major collections (Bukhari, Muslim, Tirmidhi, Abu Dawud, an-Nasa'i, Ibn Majah, Al-Adab al-Mufrad, Shama'il, Nawawi40, Riyadussalihin).
   Defaults to Sahih (authentic) hadiths only - the most reliable narrations.
   Use this tool when users ask about the Prophet's teachings, specific Islamic practices, or hadith references.`,
 

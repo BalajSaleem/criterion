@@ -43,7 +43,7 @@ Criterion exists to bring authentic Islamic knowledge to anyone seeking truth, u
 
 **Technical Excellence:**
 
-- 🎯 **Semantic Search** — Natural language queries return relevant verses from 6,236 Quran verses + 31,752 Hadith narrations
+- 🎯 **Semantic Search** — Natural language queries return relevant verses from 6,236 Quran verses + 33,339 Hadith narrations
 - 📖 **Contextual Retrieval** — Top results include ±2 surrounding verses/narrations for proper context
 - 🌐 **Multilingual** — Read in English (fast) + Slovak (expandable to 10+ languages)
 - 🔗 **Accurate Citations** — All responses include source references with hyperlinks (Quran.com, Sunnah.com)
@@ -69,7 +69,7 @@ Criterion exists to bring authentic Islamic knowledge to anyone seeking truth, u
 - [XAI Grok 4](https://x.ai) for intelligent natural language responses
 - [PostgreSQL](https://neon.tech) with [pgvector](https://github.com/pgvector/pgvector) for vector search
 - [Drizzle ORM](https://orm.drizzle.team) for type-safe database access
-- [Google Gemini](https://ai.google.dev) text-embedding-004 (768 dimensions)
+- [Google Gemini](https://ai.google.dev) Embedding 2 (768 dimensions)
 - HNSW indexes for <150ms similarity search
 - [Auth.js](https://authjs.dev) for authentication
 - Deployed on [Vercel](https://vercel.com)
@@ -85,7 +85,7 @@ XAI Grok 4 LLM (decides which tools to use)
     ↓
 Tool Selection:
   - queryQuran → 6,236 verses (top 7 for chat, top 20 for search)
-  - queryHadith → 31,752 hadiths from 8 collections (top 3 for chat, top 15 for search, with grade filtering)
+  - queryHadith → 33,339 hadiths from 10 collections (top 3 for chat, top 15 for search, with grade filtering)
     ↓
 Vector Search (768-dim Gemini embeddings)
     ↓
@@ -103,15 +103,17 @@ Real-time Stream to User (Server-Sent Events)
   - Arabic text (Tanzil Quran)
   - English translation (master)
   - Slovak translation (expandable)
-  - 768-dimensional embeddings (Gemini text-embedding-004)
+  - 768-dimensional embeddings (Gemini Embedding 2)
 
-- **31,752 Hadith narrations** from 8 collections (all six books of the Kutub al-Sittah, plus Nawawi40 and Riyad as-Salihin)
+- **33,339 Hadith narrations** from 10 collections (all six books of the Kutub al-Sittah, plus Al-Adab al-Mufrad, Shama'il Muhammadiyah, Nawawi40 and Riyad as-Salihin)
   - Sahih Bukhari (7,558)
   - Sahih Muslim (2,920)
   - Jami` at-Tirmidhi (3,951)
   - Sunan Abi Dawud (5,274)
   - Sunan an-Nasa'i (5,766)
   - Sunan Ibn Majah (4,345)
+  - Al-Adab al-Mufrad (1,185)
+  - Shama'il Muhammadiyah (402)
   - 40 Hadith Nawawi (42)
   - Riyad as-Salihin (1,896)
   - Grade filtering (Sahih, Hasan, Da'if)
@@ -250,7 +252,7 @@ Criterion exposes its semantic search capabilities through the **Model Context P
 **Available Tools:**
 
 - `search_quran` — Search 6,236 Quran verses
-- `search_hadith` — Search 31,752 authentic Hadiths from 8 collections
+- `search_hadith` — Search 33,339 authentic Hadiths from 10 collections
 - `get_verse` — Retrieve specific verse by reference (e.g., "2:255")
 
 👉 **[Read full MCP documentation in MCP.md](./MCP.md)**
@@ -343,7 +345,7 @@ app/
 - **Quran Text**: [Tanzil.net](http://tanzil.net/) — Creative Commons Attribution 3.0
 - **Quran Translations**: Multiple sources with proper attribution
 - **Hadith Collections**: Sunnah.com, IslamicNetwork.com
-- **Embeddings**: Google Gemini text-embedding-004
+- **Embeddings**: Google Gemini Embedding 2
 
 ## Our Commitment
 

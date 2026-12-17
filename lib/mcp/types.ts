@@ -16,7 +16,7 @@ export interface SearchQuranParams {
 // Hadith search parameters
 export interface SearchHadithParams {
   query: string; // Semantic search query (1-500 chars)
-  collections?: string; // Comma-separated: bukhari,muslim,tirmidhi,abudawud,nasai,ibnmajah,nawawi40,riyadussalihin
+  collections?: string; // Comma-separated: bukhari,muslim,tirmidhi,abudawud,nasai,ibnmajah,adab,shamail,nawawi40,riyadussalihin
   grade?: 'sahih-only' | 'sahih-and-hasan' | 'all'; // Authenticity filter
   limit?: number; // Number of results (1-15, default: 5)
 }
