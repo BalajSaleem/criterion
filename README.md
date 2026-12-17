@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-    Built on the Quran and authentic Hadith. Free forever. For the sake of Allah.
+    Built on the Quran, authentic Hadith and Tafsir. Free forever. For the sake of Allah.
 </p>
 
 <p align="center">
@@ -55,12 +55,13 @@ Criterion exists to bring authentic Islamic knowledge to anyone seeking truth, u
 
 ✅ **Semantic Quran Search** — Ask natural language questions, get relevant verses  
 ✅ **Semantic Hadith Search** — Search authentic Hadith with grade & collection filtering  
+✅ **Tafsir** — Classical commentary on any verse when an answer needs depth  
 ✅ **Contextual Understanding** — Top results include surrounding context for proper meaning  
 ✅ **Accurate Citations** — Every response cites real sources with hyperlinks  
 ✅ **Multilingual Reading** — English (fast) + Slovak (single JOIN <200ms)  
 ✅ **Shareable URLs** — `/quran/search?q=patience`, `/hadith/search?q=charity`, and `/quran/2/255` with metadata  
 ✅ **Real-time Streaming** — Progressive response generation with token-by-token delivery  
-✅ **Tool-Based RAG** — LLM autonomously decides when to retrieve from Quran/Hadith
+✅ **Tool-Based RAG** — LLM autonomously decides when to retrieve from Quran/Hadith/Tafsir
 
 ### Technical Stack
 
@@ -86,6 +87,7 @@ XAI Grok 4 LLM (decides which tools to use)
 Tool Selection:
   - queryQuran → 6,236 verses (top 7 for chat, top 20 for search)
   - queryHadith → 33,339 hadiths from 10 collections (top 3 for chat, top 15 for search, with grade filtering)
+  - getTafsir → Tafsir by verse (excerpt capped at 1,000 words)
     ↓
 Vector Search (768-dim Gemini embeddings)
     ↓
@@ -118,6 +120,8 @@ Real-time Stream to User (Server-Sent Events)
   - Riyad as-Salihin (1,896)
   - Grade filtering (Sahih, Hasan, Da'if)
   - 768-dimensional embeddings
+
+- **Tafsir** (classical commentary, English): 1,902 passages covering all 6,236 verses
 
 ### Performance
 
@@ -345,6 +349,7 @@ app/
 - **Quran Text**: [Tanzil.net](http://tanzil.net/) — Creative Commons Attribution 3.0
 - **Quran Translations**: Multiple sources with proper attribution
 - **Hadith Collections**: Sunnah.com, IslamicNetwork.com
+- **Tafsir Ibn Kathir**: [Quranic Universal Library (QUL)](https://qul.tarteel.ai/resources/tafsir/tafsir-ibn-kathir-english)
 - **Embeddings**: Google Gemini Embedding 2
 
 ## Our Commitment

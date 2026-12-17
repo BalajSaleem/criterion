@@ -10,7 +10,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 // Metadata for home page
 export const metadata = createPageMetadata({
   title: "Criterion - Quran Powered AI Assistant",
-  description: "Ask questions about Islam, the Quran, and Hadith. Get authentic answers from Islamic sources with an AI-powered guide. Search 6,236 Quran verses and 33,339 authentic Hadiths from 10 major collections.",
+  description: "Ask questions about Islam, the Quran, and Hadith. Get authentic answers from Islamic sources with an AI-powered guide. Grounded in 6,236 Quran verses, 33,339 authentic Hadiths from 10 major collections, and classical Tafsir.",
   path: "/",
   keywords: [
     "Quran search",
@@ -20,6 +20,7 @@ export const metadata = createPageMetadata({
     "Islamic teachings",
     "understanding Islam",
     "authentic Hadith",
+    "Quran tafsir",
     "Islamic guidance",
   ],
 });

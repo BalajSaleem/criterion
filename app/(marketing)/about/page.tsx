@@ -3,12 +3,13 @@ import { createPageMetadata } from '@/lib/seo/metadata';
 
 export const metadata = createPageMetadata({
   title: 'About Criterion - Quran & Hadith Powered AI Assistant',
-  description: 'Learn about Criterion, an open-source AI assistant that helps people understand Islam through authentic sources. Built with RAG technology using 6,236 Quran verses and 33,339 Hadiths from 10 major collections.',
+  description: 'Learn about Criterion, an open-source AI assistant that helps people understand Islam through authentic sources. Built with RAG technology using 6,236 Quran verses, 33,339 Hadiths from 10 major collections, and classical Tafsir.',
   path: '/about',
   keywords: [
     'Islamic AI assistant',
     'Quran chatbot',
     'Hadith search',
+    'Quran tafsir',
     'Islamic education',
     'open source Islam',
     'authentic Islamic sources',
@@ -42,6 +43,7 @@ export default function AboutPage() {
       <ul>
         <li><strong>6,236 Quran verses</strong> - Complete Arabic text with English translations</li>
         <li><strong>33,339 Hadiths</strong> - From 10 major authentic collections (Sahih Bukhari, Sahih Muslim, Jami` at-Tirmidhi, Sunan Abi Dawud, Sunan an-Nasa'i, Sunan Ibn Majah, Al-Adab Al-Mufrad, Shama'il Muhammadiyah, 40 Hadith Nawawi, Riyad as-Salihin)</li>
+        <li><strong>Tafsir</strong> - Classical commentary on every verse, used when an answer needs to go deeper into a verse's meaning</li>
         <li>All references include citations with direct links to Quran.com and Sunnah.com</li>
       </ul>
 
@@ -64,7 +66,8 @@ export default function AboutPage() {
       <p>
         We don't just retrieve isolated verses. For Quran results, we include surrounding 
         verses to prevent out-of-context interpretations. For Hadiths, we default to 
-        Sahih (most authentic) narrations.
+        Sahih (most authentic) narrations. When a verse needs explaining, we draw on 
+        classical Tafsir, so its meaning follows how the early scholars understood it.
       </p>
 
       <h3>🌐 Open Source</h3>
