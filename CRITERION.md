@@ -510,6 +510,8 @@ volume = sqrt(sum((sample - 128)² / 128²) / samples);
 
 Quran/hadith lookup queries in `lib/db/queries.ts` use `"use cache"` + `cacheLife("max")` (the text never changes), so reading pages don't hit Postgres per request. The DB client closes idle connections after 20s so Neon can scale to zero.
 
+Guests are lazy: signing in as a guest only sets a session cookie. The `User` row is written on the guest's first chat or voice session (`ensureGuestRow` in `lib/guest.ts`), and `/api/history` skips the query for new guests until then (`guest_active` cookie). So a page view never touches Postgres. `pnpm delete:chatless-guests` removes leftover guests from before this change.
+
 ---
 
 ## 13. Limitations

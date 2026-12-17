@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { auth } from "@/app/(auth)/auth";
 import { getChatsByUserId } from "@/lib/db/queries";
 import { ChatSDKError } from "@/lib/errors";
+import { guestHasNoData } from "@/lib/guest";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -21,6 +22,12 @@ export async function GET(request: NextRequest) {
 
   if (!session?.user) {
     return new ChatSDKError("unauthorized:chat").toResponse();
+  }
+
+  // A new guest who hasn't chatted has nothing to list; skip the query so a
+  // page view doesn't wake the database
+  if (await guestHasNoData(session.user)) {
+    return Response.json({ chats: [], hasMore: false });
   }
 
   const chats = await getChatsByUserId({

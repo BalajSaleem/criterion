@@ -31,6 +31,7 @@
     "test:tafsir": "npx tsx scripts/test-tafsir.ts",
     "ingest:hadith": "npx tsx scripts/ingest-hadith.ts",
     "reembed": "npx tsx scripts/reembed.ts",
+    "delete:chatless-guests": "npx tsx scripts/delete-chatless-guests.ts",
     "test": "export PLAYWRIGHT=True && pnpm exec playwright test"
   },
   "dependencies": {

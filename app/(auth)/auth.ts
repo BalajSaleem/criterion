@@ -3,7 +3,7 @@ import NextAuth, { type DefaultSession } from "next-auth";
 import type { DefaultJWT } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
 import { DUMMY_PASSWORD } from "@/lib/constants";
-import { createGuestUser, getUser } from "@/lib/db/queries";
+import { getUser, newGuestUser } from "@/lib/db/queries";
 import { authConfig } from "./auth.config";
 
 export type UserType = "guest" | "regular";
@@ -13,6 +13,8 @@ declare module "next-auth" {
     user: {
       id: string;
       type: UserType;
+      // Guest signed in after User rows became lazy: no row until first chat
+      deferredGuest?: boolean;
     } & DefaultSession["user"];
   }
 
@@ -21,6 +23,7 @@ declare module "next-auth" {
     id?: string;
     email?: string | null;
     type: UserType;
+    deferredGuest?: boolean;
   }
 }
 
@@ -28,6 +31,7 @@ declare module "next-auth/jwt" {
   interface JWT extends DefaultJWT {
     id: string;
     type: UserType;
+    deferredGuest?: boolean;
   }
 }
 
@@ -68,9 +72,8 @@ export const {
     Credentials({
       id: "guest",
       credentials: {},
-      async authorize() {
-        const [guestUser] = await createGuestUser();
-        return { ...guestUser, type: "guest" };
+      authorize() {
+        return { ...newGuestUser(), type: "guest", deferredGuest: true };
       },
     }),
   ],
@@ -79,6 +82,7 @@ export const {
       if (user) {
         token.id = user.id as string;
         token.type = user.type;
+        token.deferredGuest = user.deferredGuest;
       }
 
       return token;
@@ -87,6 +91,7 @@ export const {
       if (session.user) {
         session.user.id = token.id;
         session.user.type = token.type;
+        session.user.deferredGuest = token.deferredGuest;
       }
 
       return session;
