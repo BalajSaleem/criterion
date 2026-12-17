@@ -32,7 +32,7 @@ type TafsirPassage = {
 
 export const getTafsir = tool({
   description: `Read ${TAFSIR_NAME} (classical commentary) on specific Quran verses.
-Use it only when an answer needs depth on a verse: what it means, how the early scholars explained it, its context or reasons of revelation, or a verse that is easily misread.
+Use it whenever an answer calls for detail on a verse: questions likely from a Muslim seeking deeper understanding, what a verse means, how the early scholars explained it, its context or reasons of revelation, or a verse that is easily misread.
 Call it after you have the verse (from queryQuran or getQuranByReference). It is a scholar's explanation, not revelation, so never use it as the only source.
 Example input: {"references": ["2:255"]}`,
 
