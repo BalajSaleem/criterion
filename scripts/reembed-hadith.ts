@@ -19,8 +19,8 @@ async function reembedHadith() {
     throw new Error("POSTGRES_URL is not defined");
   }
 
-  if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
-    throw new Error("GOOGLE_GENERATIVE_AI_API_KEY is not defined");
+  if (!process.env.AI_GATEWAY_API_KEY) {
+    throw new Error("AI_GATEWAY_API_KEY is not defined");
   }
 
   // biome-ignore lint: Forbidden non-null assertion.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { HADITH_COLLECTIONS } from "@/lib/hadith-metadata";
 
 /**
  * Zod schemas for API request validation
@@ -47,10 +48,10 @@ export const hadithSearchSchema = z.object({
     .pipe(
       z
         .array(
-          z.enum(["bukhari", "muslim", "nawawi40", "riyadussalihin"], {
+          z.enum(HADITH_COLLECTIONS, {
             errorMap: () => ({
               message:
-                "Invalid collection. Allowed: bukhari, muslim, nawawi40, riyadussalihin",
+                `Invalid collection. Allowed: ${HADITH_COLLECTIONS.join(", ")}`,
             }),
           })
         )

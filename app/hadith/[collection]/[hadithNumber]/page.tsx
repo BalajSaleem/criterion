@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getHadithByCollectionAndNumber, getAdjacentHadiths } from '@/lib/db/queries';
-import { getCollectionMetadata, getAuthenticityDisplay, isValidCollection } from '@/lib/hadith-metadata';
+import { getCollectionMetadata, getAuthenticityDisplay, HADITH_COLLECTIONS, isValidCollection } from '@/lib/hadith-metadata';
 import { createBreadcrumbSchema, createHadithArticleSchema } from '@/lib/seo/schema';
 import { HadithPageLayout } from '@/components/hadith/layout/hadith-page-layout';
 import { NarrationHeader } from '@/components/hadith/narration/narration-header';
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 // Pre-generate the most popular hadiths at build time
 export async function generateStaticParams() {
-  const collections = ['bukhari', 'muslim', 'nawawi40', 'riyadussalihin'];
+  const collections = HADITH_COLLECTIONS;
   const paths: { collection: string; hadithNumber: string }[] = [];
   
   // Generate first 50 hadiths from each collection (most commonly accessed)

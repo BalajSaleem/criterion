@@ -7,7 +7,7 @@ This directory contains the source data for Criterion's Islamic knowledge base, 
 **Total Dataset Size:**
 
 - **Quran**: 6,236 verses (English + Slovak translations)
-- **Hadith Collections**: 21,641 narrations across 6 major collections
+- **Hadith Collections**: 31,752 narrations across 8 major collections
 - **Combined**: 27,877 Islamic text entries with embeddings
 
 ## 📖 Quran Data Files
@@ -81,6 +81,12 @@ Structured hadith data with full metadata for RAG ingestion:
 - Exported: October 12, 2025
 - Similar structure to Bukhari with slight field variations
 
+#### **`nasai-full.json`** / **`ibnmajah-full.json`** - Sunan an-Nasa'i, Sunan Ibn Majah
+
+- **5,766** and **4,345 hadiths**, with Darussalam grades
+- Converted from the sunnah.com `HadithTable.sql.gz` dump with `scripts/convert-sunnah-dump.py`
+- No book names in the dump (chapter names only)
+
 #### **`nawawi40-full.json`** - 40 Hadith Nawawi
 
 - **42 hadiths** (foundational teachings)
@@ -128,7 +134,7 @@ surah_number|verse_number|verse_text
 
 ```typescript
 {
-  collection: string,           // "bukhari" | "muslim" | "nawawi40" | "riyadussalihin"
+  collection: string,           // "bukhari" | "muslim" | "tirmidhi" | "abudawud" | "nasai" | "ibnmajah" | "nawawi40" | "riyadussalihin"
   hadith_number: number,         // Global hadith ID
   reference: string,             // Human-readable citation
   english_text: string,          // Full hadith text in English

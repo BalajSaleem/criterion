@@ -6,8 +6,13 @@ import { motion } from "framer-motion";
 import { Search, ChevronDown, Loader2, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { NarrationCard, type NarrationData } from "@/components/hadith/narration-card";
+import {
+  getCollectionMetadata,
+  HADITH_COLLECTIONS,
+  type HadithCollection,
+} from "@/lib/hadith-metadata";
 
-type Collection = "bukhari" | "muslim" | "tirmidhi" | "abudawud" | "nawawi40" | "riyadussalihin";
+type Collection = HadithCollection;
 type GradePreference = "sahih-only" | "sahih-and-hasan" | "all";
 
 interface SearchResponse {
@@ -28,18 +33,14 @@ interface HadithSearchUIProps {
 }
 
 // Collection metadata
-const COLLECTIONS: Array<{
-  id: Collection;
-  name: string;
-  description: string;
-}> = [
-  { id: "bukhari", name: "Sahih Bukhari", description: "7,558 hadiths" },
-  { id: "muslim", name: "Sahih Muslim", description: "2,920 hadiths" },
-  { id: "tirmidhi", name: "Jami` at-Tirmidhi", description: "3,951 hadiths" },
-  { id: "abudawud", name: "Sunan Abi Dawud", description: "5,274 hadiths" },
-  { id: "nawawi40", name: "40 Hadith Nawawi", description: "42 hadiths" },
-  { id: "riyadussalihin", name: "Riyad as-Salihin", description: "1,896 hadiths" },
-];
+const COLLECTIONS = HADITH_COLLECTIONS.map((id) => {
+  const meta = getCollectionMetadata(id);
+  return {
+    id,
+    name: meta?.name ?? id,
+    description: `${meta?.totalHadiths.toLocaleString("en-US")} hadiths`,
+  };
+});
 
 export function HadithSearchUI({
   initialQuery = "",
@@ -130,7 +131,7 @@ export function HadithSearchUI({
               Search Authentic Hadith
             </h1>
             <p className="text-zinc-500 text-lg mb-6">
-              Explore 21,641 hadiths from 6 major collections using semantic search
+              Explore 31,752 hadiths from 8 major collections using semantic search
             </p>
 
             {/* Browse Link */}

@@ -3,7 +3,7 @@
  *
  * Three focused tools that expose our semantic search capabilities:
  * 1. search_quran - Search 6,236 Quran verses
- * 2. search_hadith - Search 21,641 authentic Hadiths from 6 collections
+ * 2. search_hadith - Search 31,752 authentic Hadiths from 8 collections
  * 3. get_verse - Get specific verse by reference
  */
 

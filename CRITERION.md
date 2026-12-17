@@ -10,7 +10,7 @@ Help people understand Islam through authentic sources using natural language qu
 
 **What makes us different:**
 
-- **Dual-source tool based rag RAG**: 6,236 Quran verses + 21,641 Hadiths with hybrid (keyword + vector) search
+- **Dual-source tool based rag RAG**: 6,236 Quran verses + 31,752 Hadiths with hybrid (keyword + vector) search
 - **Contextual**: Top Quran results include ±2 surrounding verses
 - **Authentic**: Defaults to Sahih (most reliable) hadiths
 - **Accurate**: Every response cites real sources with hyperlinks
@@ -146,7 +146,7 @@ lib/ai/tools/
 
 - `/search/api?q=query` → Returns 20 verses (vs 7 for RAG), same ±2 context for top 3
 - `/hadith/search/api?q=query&collections=bukhari,muslim&grade=sahih-only` → Returns 15 hadiths with filters
-  - Collections: bukhari, muslim, nawawi40, riyadussalihin (optional, defaults to all)
+  - Collections: bukhari, muslim, tirmidhi, abudawud, nasai, ibnmajah, nawawi40, riyadussalihin (optional, defaults to all)
   - Grade: sahih-only (default), sahih-and-hasan, all
 
 **Shareable URLs:**
@@ -225,7 +225,7 @@ lib/topics.ts                    # Topic definitions & queries
 ## 5. Data
 
 **Quran:** 6,236 verses (Arabic + English master, Slovak translation)  
-**Hadith:** 21,641 narrations from Bukhari (7,558), Muslim (2,920), Tirmidhi (3,951), Abu Dawud (5,274), Nawawi40 (42), Riyadussalihin (1,896)
+**Hadith:** 31,752 narrations from Bukhari (7,558), Muslim (2,920), Tirmidhi (3,951), Abu Dawud (5,274), an-Nasa'i (5,766), Ibn Majah (4,345), Nawawi40 (42), Riyadussalihin (1,896)
 
 **Multilingual Support:**
 

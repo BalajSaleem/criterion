@@ -6,8 +6,8 @@ import {
   validateQueryParams,
   formatValidationError,
 } from "@/lib/api/validation";
+import { getCollectionName } from "@/lib/hadith-metadata";
 
-type Collection = "bukhari" | "muslim" | "nawawi40" | "riyadussalihin";
 type GradePreference = "sahih-only" | "sahih-and-hasan" | "all";
 
 /**
@@ -71,16 +71,8 @@ export async function GET(request: NextRequest) {
       limit,
     });
 
-    // Map collection codes to display names
-    const collectionNames: Record<Collection, string> = {
-      bukhari: "Sahih Bukhari",
-      muslim: "Sahih Muslim",
-      nawawi40: "40 Hadith Nawawi",
-      riyadussalihin: "Riyad as-Salihin",
-    };
-
     const collectionsSearched = collections
-      ? collections.map((c) => collectionNames[c])
+      ? collections.map(getCollectionName)
       : ["All collections"];
 
     // Format response

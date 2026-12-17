@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { findRelevantHadiths } from "@/lib/ai/embeddings";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HadithSearchUI } from "./search-ui";
+import { getCollectionName, HADITH_COLLECTIONS, type HadithCollection } from "@/lib/hadith-metadata";
 
-type Collection = "bukhari" | "muslim" | "nawawi40" | "riyadussalihin";
+type Collection = HadithCollection;
 type GradePreference = "sahih-only" | "sahih-and-hasan" | "all";
 
-const VALID_COLLECTIONS: Collection[] = ["bukhari", "muslim", "nawawi40", "riyadussalihin"];
+const VALID_COLLECTIONS: readonly Collection[] = HADITH_COLLECTIONS;
 const VALID_GRADES: GradePreference[] = ["sahih-only", "sahih-and-hasan", "all"];
 
 interface PageProps {
@@ -51,16 +52,8 @@ export default async function HadithSearchPage({ searchParams }: PageProps) {
         limit: 15,
       });
 
-      // Map collection codes to display names
-      const collectionNames: Record<Collection, string> = {
-        bukhari: "Sahih Bukhari",
-        muslim: "Sahih Muslim",
-        nawawi40: "40 Hadith Nawawi",
-        riyadussalihin: "Riyad as-Salihin",
-      };
-
       const collectionsSearched = collections
-        ? collections.map((c) => collectionNames[c])
+        ? collections.map(getCollectionName)
         : ["All collections"];
 
       // Map database fields to component's expected format

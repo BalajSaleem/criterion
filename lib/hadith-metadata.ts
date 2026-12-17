@@ -1,6 +1,6 @@
 /**
  * Hadith Collection Metadata
- * Contains information about the 6 major hadith collections
+ * Contains information about the hadith collections Criterion searches
  */
 
 export interface CollectionMetadata {
@@ -74,6 +74,34 @@ export const COLLECTION_METADATA: CollectionMetadata[] = [
     narrations, Imam Abu Dawud explicitly noted which hadiths had weakness in their chains.`,
   },
   {
+    slug: 'nasai',
+    name: "Sunan an-Nasa'i",
+    arabicName: 'سنن النسائي',
+    compiler: "Imam Ahmad ibn Shu'ayb an-Nasa'i",
+    description: 'One of the six major hadith collections, known for its strict selection of narrations',
+    totalHadiths: 5766,
+    authenticityLevel: 'high',
+    about: `Sunan an-Nasa'i (also called al-Mujtaba) is one of the six major hadith collections
+    (Kutub al-Sittah). Compiled by Imam Ahmad ibn Shu'ayb an-Nasa'i (829-915 CE), it contains
+    5,766 narrations. Imam an-Nasa'i was known for strict criteria in accepting narrators, and
+    after the two Sahih collections his Sunan is regarded as containing the fewest weak hadiths.
+    It is arranged by topics of Islamic law, with a large section on purification and prayer.`,
+  },
+  {
+    slug: 'ibnmajah',
+    name: 'Sunan Ibn Majah',
+    arabicName: 'سنن ابن ماجه',
+    compiler: 'Imam Muhammad ibn Yazid Ibn Majah al-Qazwini',
+    description: 'One of the six major hadith collections, containing many narrations not found in the others',
+    totalHadiths: 4345,
+    authenticityLevel: 'high',
+    about: `Sunan Ibn Majah is one of the six major hadith collections (Kutub al-Sittah).
+    Compiled by Imam Muhammad ibn Yazid Ibn Majah al-Qazwini (824-887 CE), it contains 4,345
+    narrations, including many not found in the other five books. It contains more weak
+    narrations than the other collections, so each hadith carries its grade; Criterion searches
+    only Sahih narrations by default.`,
+  },
+  {
     slug: 'nawawi40',
     name: '40 Hadith Nawawi',
     arabicName: 'الأربعون النووية',
@@ -102,6 +130,23 @@ export const COLLECTION_METADATA: CollectionMetadata[] = [
     making it one of the most widely read hadith books for personal development.`,
   },
 ];
+
+export const HADITH_COLLECTIONS = [
+  'bukhari',
+  'muslim',
+  'tirmidhi',
+  'abudawud',
+  'nasai',
+  'ibnmajah',
+  'nawawi40',
+  'riyadussalihin',
+] as const;
+
+export type HadithCollection = (typeof HADITH_COLLECTIONS)[number];
+
+export function getCollectionName(slug: string): string {
+  return getCollectionMetadata(slug)?.name ?? slug;
+}
 
 export function getCollectionMetadata(slug: string): CollectionMetadata | undefined {
   return COLLECTION_METADATA.find((c) => c.slug === slug);
@@ -134,6 +179,14 @@ export function getAuthenticityDisplay(grade: string): {
       label: 'Hasan',
       level: 'high',
       description: 'Good - High level of authenticity',
+    };
+  }
+
+  if (normalizedGrade.includes('maudu')) {
+    return {
+      label: "Maudu'",
+      level: 'weak',
+      description: 'Fabricated - Not authentic',
     };
   }
 

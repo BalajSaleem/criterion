@@ -1,17 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { findRelevantHadiths } from "@/lib/ai/embeddings";
+import { getCollectionName, HADITH_COLLECTIONS, type HadithCollection } from "@/lib/hadith-metadata";
 
-type Collection = "bukhari" | "muslim" | "tirmidhi" | "abudawud" | "nawawi40" | "riyadussalihin";
+type Collection = HadithCollection;
 type GradePreference = "sahih-only" | "sahih-and-hasan" | "all";
 
-const VALID_COLLECTIONS: Collection[] = [
-  "bukhari",
-  "muslim",
-  "tirmidhi",
-  "abudawud",
-  "nawawi40",
-  "riyadussalihin",
-];
+const VALID_COLLECTIONS: readonly Collection[] = HADITH_COLLECTIONS;
 const VALID_GRADES: GradePreference[] = [
   "sahih-only",
   "sahih-and-hasan",
@@ -55,18 +49,8 @@ export async function GET(request: NextRequest) {
       limit: 15, // Increased from default 5 for search UI
     });
 
-    // Map collection codes to display names
-    const collectionNames: Record<Collection, string> = {
-      bukhari: "Sahih Bukhari",
-      muslim: "Sahih Muslim",
-      tirmidhi: "Jami` at-Tirmidhi",
-      abudawud: "Sunan Abi Dawud",
-      nawawi40: "40 Hadith Nawawi",
-      riyadussalihin: "Riyad as-Salihin",
-    };
-
     const collectionsSearched = collections
-      ? collections.map((c) => collectionNames[c])
+      ? collections.map(getCollectionName)
       : ["All collections"];
 
     // Map database fields to component's expected format
