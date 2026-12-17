@@ -97,6 +97,16 @@ export function sanitizeText(text: string) {
   return text.replace('<has_function_call>', '');
 }
 
+// The hadith and tafsir sources write the Arabic letter ayn as a backtick
+// (Jami` at-Tirmidhi, `Abdullah, Ibn `Abbas). In markdown a lone backtick
+// opens an inline code span and garbles the rest of the reply, so lone
+// backticks become the transliteration mark ʿ. Fenced code (```) is kept.
+const LONE_BACKTICK = /(?<!`)`(?!`)/g;
+
+export function replaceAynBackticks(text: string) {
+  return text.replace(LONE_BACKTICK, "ʿ");
+}
+
 /**
  * Drops reasoning parts so chain-of-thought is never handed to the client.
  * Chats created before reasoning was withheld may still have them stored.

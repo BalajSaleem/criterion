@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { memo, useEffect, useState } from "react";
 import type { Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
-import { cn, sanitizeText } from "@/lib/utils";
+import { cn, replaceAynBackticks, sanitizeText } from "@/lib/utils";
 import { useDataStream } from "./data-stream-provider";
 import { MessageContent } from "./elements/message";
 import { Response } from "./elements/response";
@@ -136,7 +136,11 @@ const PurePreviewMessage = ({
                           : undefined
                       }
                     >
-                      <Response>{sanitizeText(part.text)}</Response>
+                      <Response>
+                        {message.role === "assistant"
+                          ? replaceAynBackticks(sanitizeText(part.text))
+                          : sanitizeText(part.text)}
+                      </Response>
                     </MessageContent>
                   </div>
                 );
