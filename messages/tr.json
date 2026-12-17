@@ -105,6 +105,7 @@
     "ratingLabel": "5 üzerinden {rating} puan ver",
     "notNow": "Şimdi değil",
     "dismiss": "Kapat",
-    "send": "Gönder"
+    "send": "Gönder",
+    "aiNote": "Criterion, İslam'la bağ kurmanıza yardım etmek için yapılmış bir yapay zekâdır. Hata yapabilir; lütfen kaynakları kontrol edin."
   }
 }

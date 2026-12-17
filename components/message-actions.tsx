@@ -190,7 +190,7 @@ export function PureMessageActions({
 
   return (
     <div className="flex flex-col gap-2">
-      <Actions className="-ml-0.5">
+      <Actions className="-ml-0.5 flex-wrap gap-y-0">
         <Action onClick={handleCopy} tooltip="Copy">
           <CopyIcon />
         </Action>
@@ -211,6 +211,14 @@ export function PureMessageActions({
         >
           <ThumbDownIcon />
         </Action>
+
+        {/* Says plainly what this is and what it is for, on every answer. */}
+        <p
+          className="ms-1.5 text-muted-foreground/80 text-xs leading-snug"
+          data-testid="message-ai-note"
+        >
+          {t("aiNote")}
+        </p>
       </Actions>
 
       {isReasonPanelOpen && (
