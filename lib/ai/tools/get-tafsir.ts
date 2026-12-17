@@ -14,6 +14,7 @@ import {
   TAFSIR_NAME,
   tafsirUrl,
 } from "@/lib/tafsir";
+import { replaceAynBackticks } from "@/lib/utils";
 
 const MAX_PASSAGES = 3;
 
@@ -132,6 +133,8 @@ Example input: {"references": ["2:255"]}`,
       ...output,
       passages: output.passages.map(({ blocks: _blocks, ...p }) => ({
         ...p,
+        headings: p.headings.map(replaceAynBackticks),
+        excerpt: replaceAynBackticks(p.excerpt),
         ...(p.truncated && {
           truncationNote: `Showing the start and end of a ${p.totalWords}-word passage. The headings list every section.`,
         }),
