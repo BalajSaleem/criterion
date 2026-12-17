@@ -254,6 +254,7 @@ pnpm clear:quran         # Clear Quran data
 pnpm ingest:quran        # Load English Quran + embeddings
 pnpm ingest:quran:slovak # Load Slovak translation
 pnpm test:quran          # Test search
+pnpm eval:embeddings     # Retrieval eval (Recall/nDCG/MRR) of embedding models on labeled queries
 pnpm test:multilingual   # Test language queries
 
 pnpm clear:hadith     # Clear Hadith data
