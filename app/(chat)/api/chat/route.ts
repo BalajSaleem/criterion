@@ -38,6 +38,7 @@ import {
   updateChatLastContextById,
 } from "@/lib/db/queries";
 import { ChatSDKError } from "@/lib/errors";
+import { ensureGuestRow } from "@/lib/guest";
 import type { ChatMessage } from "@/lib/types";
 import type { AppUsage } from "@/lib/usage";
 import { convertToUIMessages, generateUUID } from "@/lib/utils";
@@ -146,6 +147,9 @@ export async function POST(request: Request) {
         return new ChatSDKError("forbidden:chat").toResponse();
       }
     } else {
+      // Guests get their User row on their first chat, not on page view
+      await ensureGuestRow(session.user);
+
       // Save chat with placeholder title immediately
       await timeAsync(
         "chat:save-new-chat",

@@ -64,15 +64,22 @@ export async function createUser(email: string, password: string) {
   }
 }
 
-export async function createGuestUser() {
-  const email = `guest-${Date.now()}`;
-  const password = generateHashedPassword(generateUUID());
+// Guests get an id and email in their session cookie only. Their User row is
+// written on their first chat (see ensureGuestUser), so a page view never
+// writes to the database and the compute can scale to zero between chats.
+export function newGuestUser() {
+  return { id: generateUUID(), email: `guest-${Date.now()}` };
+}
 
+export async function ensureGuestUser({
+  id,
+  email,
+}: {
+  id: string;
+  email: string;
+}) {
   try {
-    return await db.insert(user).values({ email, password }).returning({
-      id: user.id,
-      email: user.email,
-    });
+    await db.insert(user).values({ id, email }).onConflictDoNothing();
   } catch (_error) {
     throw new ChatSDKError(
       "bad_request:database",

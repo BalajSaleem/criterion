@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { after } from "next/server";
 import { auth } from "@/app/(auth)/auth";
 import { VOICE_SYSTEM_PROMPT } from "@/lib/ai/voice-system-prompt";
+import { ensureGuestRow } from "@/lib/guest";
 import { createVoiceSession, endVoiceSession, saveVoiceMessage } from "@/lib/db/queries";
 
 export async function POST() {
@@ -11,6 +12,8 @@ export async function POST() {
   }
 
   try {
+    await ensureGuestRow(session.user);
+
     const [sessionId, response] = await Promise.all([
       createVoiceSession({ userId: session.user.id }),
       fetch("https://api.openai.com/v1/realtime/sessions", {
