@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-    Built on the Quran, authentic Hadith and Tafsir Ibn Kathir. Free forever. For the sake of Allah.
+    Built on the Quran, authentic Hadith and Tafsir. Free forever. For the sake of Allah.
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ Criterion exists to bring authentic Islamic knowledge to anyone seeking truth, u
 
 ✅ **Semantic Quran Search** — Ask natural language questions, get relevant verses  
 ✅ **Semantic Hadith Search** — Search authentic Hadith with grade & collection filtering  
-✅ **Tafsir Ibn Kathir** — Classical commentary on any verse when an answer needs depth  
+✅ **Tafsir** — Classical commentary on any verse when an answer needs depth  
 ✅ **Contextual Understanding** — Top results include surrounding context for proper meaning  
 ✅ **Accurate Citations** — Every response cites real sources with hyperlinks  
 ✅ **Multilingual Reading** — English (fast) + Slovak (single JOIN <200ms)  
@@ -87,7 +87,7 @@ XAI Grok 4 LLM (decides which tools to use)
 Tool Selection:
   - queryQuran → 6,236 verses (top 7 for chat, top 20 for search)
   - queryHadith → 33,339 hadiths from 10 collections (top 3 for chat, top 15 for search, with grade filtering)
-  - getTafsir → Tafsir Ibn Kathir by verse (excerpt capped at 1,000 words)
+  - getTafsir → Tafsir by verse (excerpt capped at 1,000 words)
     ↓
 Vector Search (768-dim Gemini embeddings)
     ↓
@@ -121,7 +121,7 @@ Real-time Stream to User (Server-Sent Events)
   - Grade filtering (Sahih, Hasan, Da'if)
   - 768-dimensional embeddings
 
-- **Tafsir Ibn Kathir** (abridged English): 1,902 passages covering all 6,236 verses
+- **Tafsir** (classical commentary, English): 1,902 passages covering all 6,236 verses
 
 ### Performance
 

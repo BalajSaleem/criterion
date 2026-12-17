@@ -13,7 +13,7 @@ export const organizationSchema = {
   '@type': 'Organization',
   name: 'Criterion',
   alternateName: 'Criterion AI',
-  description: 'Intelligent AI assistant for exploring Islam. Ask questions about Islam, the Quran, and Hadith. Get authentic answers from the Quran, Sahih Hadith and Tafsir Ibn Kathir.',
+  description: 'Intelligent AI assistant for exploring Islam. Ask questions about Islam, the Quran, and Hadith. Get authentic answers from the Quran, Sahih Hadith and Tafsir.',
   url: siteUrl,
   logo: {
     '@type': 'ImageObject',
@@ -42,7 +42,7 @@ export const websiteSchema = {
   name: 'Criterion',
   alternateName: 'Criterion - Islamic AI Assistant',
   url: siteUrl,
-  description: 'Intelligent AI assistant for exploring Islam. Ask questions about Islam, the Quran, and Hadith. Get authentic answers from Islamic sources with an AI-powered guide. Search and find answers from Quranic verses, authentic Hadiths and Tafsir Ibn Kathir.',
+  description: 'Intelligent AI assistant for exploring Islam. Ask questions about Islam, the Quran, and Hadith. Get authentic answers from Islamic sources with an AI-powered guide. Search and find answers from Quranic verses, authentic Hadiths and Tafsir.',
   inLanguage: 'en',
   publisher: {
     '@type': 'Organization',
@@ -215,7 +215,7 @@ export const softwareApplicationSchema = {
     ratingValue: '5.0',
     ratingCount: '1',
   },
-  description: 'AI-powered Islamic assistant for exploring the Quran, Hadith and Tafsir Ibn Kathir. Ask questions and get authentic answers from Islamic sources.',
+  description: 'AI-powered Islamic assistant for exploring the Quran, Hadith and Tafsir. Ask questions and get authentic answers from Islamic sources.',
   url: siteUrl,
   author: {
     '@type': 'Organization',
@@ -224,7 +224,7 @@ export const softwareApplicationSchema = {
   featureList: [
     'Search 6,236 Quranic verses',
     'Search 33,339 authentic Hadiths from 10 collections',
-    'Verse explanations from Tafsir Ibn Kathir',
+    'Verse explanations from classical Tafsir',
     'AI-powered Islamic guidance',
     'Multilingual support (English, Slovak)',
     'Authentic source citations',

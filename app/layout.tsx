@@ -13,7 +13,7 @@ import { organizationSchema, websiteSchema, softwareApplicationSchema } from "@/
 import socialImage from "./opengraph-image.png";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://criterion.life";
-const description = "Intelligent AI assistant for exploring Islam. Ask questions about Islam, the Quran, and Hadith. Get authentic answers from the Quran, Sahih Hadith and Tafsir Ibn Kathir, with every source cited.";
+const description = "Intelligent AI assistant for exploring Islam. Ask questions about Islam, the Quran, and Hadith. Get authentic answers from the Quran, Sahih Hadith and Tafsir, with every source cited.";
 const title = "Criterion - Quran Powered AI Assistant";
 const name = "Criterion";
 
@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     "authentic Hadith",
     "Islamic guidance",
     "Hadith search",
-    "Tafsir Ibn Kathir",
     "Quran tafsir",
     "Quran meaning explained",
     "Islamic AI assistant",

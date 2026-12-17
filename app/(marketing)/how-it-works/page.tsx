@@ -3,13 +3,13 @@ import { createPageMetadata } from '@/lib/seo/metadata';
 
 export const metadata = createPageMetadata({
   title: 'How Criterion Works - RAG-Powered Islamic AI',
-  description: 'Learn how Criterion uses Retrieval Augmented Generation (RAG) to provide accurate answers from the Quran and Hadith, with Tafsir Ibn Kathir for deeper verse explanations. Understand our semantic search technology.',
+  description: 'Learn how Criterion uses Retrieval Augmented Generation (RAG) to provide accurate answers from the Quran and Hadith, with Tafsir for deeper verse explanations. Understand our semantic search technology.',
   path: '/how-it-works',
   keywords: [
     'RAG technology',
     'semantic search Islam',
     'vector search Quran',
-    'Tafsir Ibn Kathir',
+    'Quran tafsir',
     'AI Islamic assistant',
     'how chatbot works',
   ],
@@ -33,7 +33,7 @@ export default function HowItWorksPage() {
         <li><strong>Understands</strong> the meaning of your question</li>
         <li><strong>Searches</strong> through 6,236 Quran verses and 33,339 Hadiths from 10 major collections</li>
         <li><strong>Retrieves</strong> the most relevant passages with context</li>
-        <li><strong>Explains</strong> key verses with Tafsir Ibn Kathir when your question needs more depth</li>
+        <li><strong>Explains</strong> key verses with Tafsir when your question needs more depth</li>
         <li><strong>Generates</strong> a response grounded in these authentic sources</li>
         <li><strong>Cites</strong> every reference so you can verify</li>
       </ol>
@@ -125,7 +125,7 @@ export default function HowItWorksPage() {
       <ul>
         <li>Your original question</li>
         <li>Retrieved verses and hadiths with context</li>
-        <li>Tafsir Ibn Kathir on specific verses, when the answer needs it</li>
+        <li>Tafsir on specific verses, when the answer needs it</li>
         <li>System instructions to act as a knowledgeable Da'i</li>
       </ul>
       <p>
@@ -167,7 +167,7 @@ export default function HowItWorksPage() {
 
       <h3>Tafsir (Quran commentary)</h3>
       <ul>
-        <li><strong>Tafsir Ibn Kathir:</strong> abridged English, covering all 6,236 verses</li>
+        <li><strong>Classical tafsir:</strong> English, covering all 6,236 verses</li>
         <li><strong>Lookup:</strong> by verse, after the relevant verses are found</li>
         <li><strong>Citations:</strong> link to the full commentary on Quran.com</li>
       </ul>
@@ -205,7 +205,7 @@ export default function HowItWorksPage() {
       <ul>
         <li><strong>Search speed:</strong> 100-150ms per query</li>
         <li><strong>Accuracy:</strong> Top result typically {'>'}75% relevant</li>
-        <li><strong>Coverage:</strong> Complete Quran + major authentic hadith collections + Tafsir Ibn Kathir</li>
+        <li><strong>Coverage:</strong> Complete Quran + major authentic hadith collections + Tafsir</li>
       </ul>
 
       <h2>Limitations & Honesty</h2>

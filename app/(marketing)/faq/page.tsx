@@ -5,7 +5,7 @@ const faqs = [
   {
     question: "What is Criterion?",
     answer:
-      "Criterion is an open-source AI-powered assistant that helps you understand Islam through authentic sources. We use advanced semantic search across 6,236 Quran verses and 33,339 authentic Hadiths from 10 major collections, and draws on Tafsir Ibn Kathir when a verse needs explaining, to provide accurate, contextual answers to your questions about Islamic teachings.",
+      "Criterion is an open-source AI-powered assistant that helps you understand Islam through authentic sources. We use advanced semantic search across 6,236 Quran verses and 33,339 authentic Hadiths from 10 major collections, and draws on Tafsir when a verse needs explaining, to provide accurate, contextual answers to your questions about Islamic teachings.",
   },
   {
     question: "Is the information authentic?",
@@ -15,7 +15,7 @@ const faqs = [
   {
     question: "Does Criterion explain what Quran verses mean (tafsir)?",
     answer:
-      "Yes. When a question needs a deeper look at a verse, Criterion reads Tafsir Ibn Kathir, one of the most widely accepted classical commentaries, which explains verses using other verses, Hadith and the views of the early scholars. The Quran and Hadith remain the main sources: tafsir is shown as a scholar's explanation, never as revelation, and every tafsir citation links to the full commentary on Quran.com.",
+      "Yes. When a question needs a deeper look at a verse, Criterion reads classical Tafsir (commentary) that explains verses using other verses, Hadith and the views of the early scholars. The Quran and Hadith remain the main sources: tafsir is shown as a scholar's explanation, never as revelation, and every tafsir citation links to the full commentary on Quran.com.",
   },
   {
     question: "How does the AI work?",
@@ -79,7 +79,7 @@ export const metadata = createPageMetadata({
     "Islamic AI questions",
     "Quran search help",
     "Hadith search help",
-    "Tafsir Ibn Kathir",
+    "Quran tafsir",
     "learn Islam",
     "Islamic chatbot",
   ],
