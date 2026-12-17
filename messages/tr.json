@@ -105,6 +105,7 @@
     "ratingLabel": "5 üzerinden {rating} puan ver",
     "notNow": "Şimdi değil",
     "dismiss": "Kapat",
-    "send": "Gönder"
+    "send": "Gönder",
+    "aiNote": "Criterion bir yapay zekâdır ve hata yapabilir. Amacı sizi kaynaklara yönlendirmek; lütfen kaynakları kontrol edin."
   }
 }

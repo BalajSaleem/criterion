@@ -105,6 +105,7 @@
     "ratingLabel": "Rate {rating} out of 5",
     "notNow": "Not now",
     "dismiss": "Dismiss",
-    "send": "Send"
+    "send": "Send",
+    "aiNote": "Criterion is AI and can make mistakes. It points you to the sources, so please check them."
   }
 }
