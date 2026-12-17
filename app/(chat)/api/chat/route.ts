@@ -2,7 +2,7 @@ import { geolocation } from "@vercel/functions";
 import {
   convertToModelMessages,
   createUIMessageStream,
-  JsonToSseTransformStream,
+  createUIMessageStreamResponse,
   smoothStream,
   stepCountIs,
   streamText,
@@ -324,7 +324,9 @@ export async function POST(request: Request) {
       },
     });
 
-    return new Response(stream.pipeThrough(new JsonToSseTransformStream()));
+    // Sends SSE headers (text/event-stream, no-cache, X-Accel-Buffering: no)
+    // so proxies and CDNs pass each event through instead of buffering the body.
+    return createUIMessageStreamResponse({ stream });
   } catch (error) {
     const vercelId = request.headers.get("x-vercel-id");
 
