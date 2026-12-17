@@ -27,6 +27,8 @@
     "test:multilingual": "npx tsx scripts/test-multilingual-queries.ts",
     "eval:embeddings": "npx tsx scripts/eval-embeddings.ts",
     "clear:hadith": "npx tsx scripts/clear-hadith-data.ts",
+    "ingest:tafsir": "npx tsx scripts/ingest-tafsir.ts",
+    "test:tafsir": "npx tsx scripts/test-tafsir.ts",
     "ingest:hadith": "npx tsx scripts/ingest-hadith.ts",
     "reembed": "npx tsx scripts/reembed.ts",
     "test": "export PLAYWRIGHT=True && pnpm exec playwright test"

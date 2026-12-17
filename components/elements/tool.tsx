@@ -7,6 +7,7 @@ import {
   Bookmark,
   Check,
   ChevronDown,
+  Library,
   Loader2,
   ScrollText,
 } from "lucide-react";
@@ -50,6 +51,10 @@ const getToolIcon = (type: ToolUIPart["type"]) => {
       icon: <Bookmark className="size-3.5" />,
       colorClass: "text-amber-600 dark:text-amber-400",
     },
+    "tool-getTafsir": {
+      icon: <Library className="size-3.5" />,
+      colorClass: "text-violet-600 dark:text-violet-400",
+    },
   };
 
   return icons[type] || { icon: <BookText className="size-3.5" />, colorClass: "text-muted-foreground" };
@@ -83,6 +88,15 @@ const getToolDisplayMessage = (type: ToolUIPart["type"], state: ToolUIPart["stat
       "output-available": "Found verse reference",
       "output-error": "Failed to get verse reference",
       "output-denied": "Verse lookup was denied",
+    },
+    "tool-getTafsir": {
+      "input-streaming": "Preparing to read Tafsir Ibn Kathir...",
+      "input-available": "Reading Tafsir Ibn Kathir...",
+      "approval-requested": "Approval requested for tafsir lookup",
+      "approval-responded": "Approval received for tafsir lookup",
+      "output-available": "Read Tafsir Ibn Kathir",
+      "output-error": "Failed to read tafsir",
+      "output-denied": "Tafsir lookup was denied",
     },
   };
 

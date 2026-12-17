@@ -8,7 +8,10 @@
  */
 
 import { findRelevantVerses, findRelevantHadiths } from '@/lib/ai/embeddings';
-import { parseQuranReference } from '@/lib/quran-reference-parser';
+import {
+  parseQuranReference,
+  REFERENCE_FORMAT_HINT,
+} from '@/lib/quran-reference-parser';
 import { db } from '@/lib/db';
 import { quranVerse } from '@/lib/db/schema';
 import { and, eq } from 'drizzle-orm';
@@ -231,7 +234,7 @@ export async function getVerseTool(
         content: [
           {
             type: 'text',
-            text: 'Error: Invalid verse reference format. Use "surah:ayah" (e.g., "2:255")',
+            text: `Error: Invalid verse reference format. ${REFERENCE_FORMAT_HINT}`,
           },
         ],
         isError: true,

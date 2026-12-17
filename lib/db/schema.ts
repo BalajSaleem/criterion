@@ -369,6 +369,35 @@ export const hadithEmbedding = pgTable(
 
 export type HadithEmbedding = InferSelectModel<typeof hadithEmbedding>;
 
+// Tafsir passages, looked up by verse (no embeddings)
+export type TafsirBlock = {
+  t: "h" | "v" | "ar" | "p"; // heading | verse translation | Arabic quote | commentary
+  x: string;
+};
+
+export const tafsirEntry = pgTable(
+  "TafsirEntry",
+  {
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    source: varchar("source", { length: 50 }).notNull(), // 'ibn-kathir-en'
+    surahNumber: integer("surahNumber").notNull(),
+    fromAyah: integer("fromAyah").notNull(),
+    toAyah: integer("toAyah").notNull(),
+    blocks: jsonb("blocks").$type<TafsirBlock[]>().notNull(),
+    wordCount: integer("wordCount").notNull(),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+  },
+  (table) => ({
+    passageIdx: uniqueIndex("idx_tafsir_source_passage").on(
+      table.source,
+      table.surahNumber,
+      table.fromAyah
+    ),
+  })
+);
+
+export type TafsirEntry = InferSelectModel<typeof tafsirEntry>;
+
 // Voice session tracking
 export const voiceSession = pgTable("VoiceSession", {
   id: uuid("id").primaryKey().notNull().defaultRandom(),

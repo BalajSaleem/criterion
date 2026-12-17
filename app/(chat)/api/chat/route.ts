@@ -23,6 +23,7 @@ import type { ChatModel } from "@/lib/ai/models";
 import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
 import { myProvider } from "@/lib/ai/providers";
 import { getQuranByReference } from "@/lib/ai/tools/get-quran-by-reference";
+import { getTafsir } from "@/lib/ai/tools/get-tafsir";
 import { queryHadith } from "@/lib/ai/tools/query-hadith";
 import { queryQuran } from "@/lib/ai/tools/query-quran";
 import { isProductionEnvironment } from "@/lib/constants";
@@ -219,20 +220,24 @@ export async function POST(request: Request) {
     let finalMergedUsage: AppUsage | undefined;
     const streamStartTimer = new PerformanceTimer("chat:stream-generation");
 
+    const tools = { queryQuran, queryHadith, getQuranByReference, getTafsir };
+
     const stream = createUIMessageStream({
       execute: async ({ writer: dataStream }) => {
         const result = streamText({
           model: myProvider.languageModel(selectedChatModel),
           system: systemPrompt(requestHints),
-          messages: await convertToModelMessages(uiMessages),
+          // Passing tools applies toModelOutput to earlier turns too (keeps tafsir excerpts capped)
+          messages: await convertToModelMessages(uiMessages, { tools }),
           stopWhen: stepCountIs(5),
           experimental_transform: smoothStream(),
-          activeTools: ["queryQuran", "queryHadith", "getQuranByReference"],
-          tools: {
-            queryQuran,
-            queryHadith,
-            getQuranByReference,
-          },
+          activeTools: [
+            "queryQuran",
+            "queryHadith",
+            "getQuranByReference",
+            "getTafsir",
+          ],
+          tools,
           experimental_telemetry: {
             isEnabled: isProductionEnvironment,
             functionId: "stream-text",
