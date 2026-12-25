@@ -8,6 +8,7 @@ import { CriterionBranding } from "@/components/criterion-branding";
 import { getAllTopicSlugs, getTopicBySlug, getRelatedTopics } from "@/lib/topics";
 import { findRelevantVerses } from "@/lib/ai/embeddings";
 import { findRelevantHadiths } from "@/lib/ai/embeddings";
+import { cacheLife } from "next/cache";
 import { VerseCard } from "@/components/quran/verse/verse-card";
 import { NarrationCard } from "@/components/hadith/narration-card";
 import { createPageMetadata } from '@/lib/seo/metadata';
@@ -46,6 +47,19 @@ export async function generateMetadata({
   });
 }
 
+// Cached across server instances, so visits don't each run a vector search
+async function getTopicSources(query: string) {
+  "use cache: remote";
+  cacheLife("max");
+
+  const [verses, hadiths] = await Promise.all([
+    findRelevantVerses(query, 15),
+    findRelevantHadiths(query, { limit: 8, gradePreference: "sahih-only" }),
+  ]);
+
+  return { verses, hadiths };
+}
+
 export default async function TopicPage({ params }: TopicPageProps) {
   const { slug } = await params;
   const topic = getTopicBySlug(slug);
@@ -57,11 +71,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
   // Render at request time: the AI Gateway reads the current time before fetching
   await connection();
 
-  // Fetch relevant content using RAG
-  const [verses, hadiths] = await Promise.all([
-    findRelevantVerses(topic.query, 15),
-    findRelevantHadiths(topic.query, { limit: 8, gradePreference: 'sahih-only' }),
-  ]);
+  const { verses, hadiths } = await getTopicSources(topic.query);
 
   // Format hadiths for the HadithCard component
   const formattedHadiths = hadiths.map((h) => ({

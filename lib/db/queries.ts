@@ -17,6 +17,11 @@ import {
 import { cacheLife } from "next/cache";
 import type { VisibilityType } from "@/components/visibility-selector";
 import { ChatSDKError } from "../errors";
+import {
+  loadHadithSnapshot,
+  loadQuranSnapshot,
+  versesInRange,
+} from "../scripture-snapshot";
 import type { AppUsage } from "../usage";
 import { generateUUID } from "../utils";
 import { db } from "./index";
@@ -687,6 +692,16 @@ export async function getVerseRange({
   "use cache";
   cacheLife("max");
 
+  const snapshot = await loadQuranSnapshot();
+  if (snapshot) {
+    return versesInRange(snapshot, {
+      surahNumber,
+      startAyah,
+      endAyah,
+      language,
+    });
+  }
+
   try {
     const { quranVerse, quranTranslation } = await import("./schema");
 
@@ -773,6 +788,16 @@ export async function getVersesBySurah({
   "use cache";
   cacheLife("max");
 
+  const snapshot = await loadQuranSnapshot();
+  if (snapshot) {
+    return versesInRange(snapshot, {
+      surahNumber,
+      startAyah: 1,
+      endAyah: Number.POSITIVE_INFINITY,
+      language,
+    });
+  }
+
   try {
     const { quranVerse, quranTranslation } = await import("./schema");
 
@@ -850,6 +875,25 @@ export async function getVerseWithContext({
 }) {
   "use cache";
   cacheLife("max");
+
+  const snapshot = await loadQuranSnapshot();
+  if (snapshot) {
+    const verses = versesInRange(snapshot, {
+      surahNumber,
+      startAyah: ayahNumber - contextWindow,
+      endAyah: ayahNumber + contextWindow,
+      language,
+    });
+    const target = verses.find((v) => v.ayahNumber === ayahNumber);
+    if (!target) {
+      return null;
+    }
+    return {
+      target,
+      contextBefore: verses.filter((v) => v.ayahNumber < ayahNumber),
+      contextAfter: verses.filter((v) => v.ayahNumber > ayahNumber),
+    };
+  }
 
   try {
     const { quranVerse, quranTranslation } = await import("./schema");
@@ -1070,6 +1114,17 @@ export async function getVerseBySurahAndAyah({
   "use cache";
   cacheLife("max");
 
+  const snapshot = await loadQuranSnapshot();
+  if (snapshot) {
+    const [verse] = versesInRange(snapshot, {
+      surahNumber,
+      startAyah: ayahNumber,
+      endAyah: ayahNumber,
+      language,
+    });
+    return verse ?? null;
+  }
+
   try {
     const { quranVerse, quranTranslation } = await import("./schema");
 
@@ -1168,6 +1223,11 @@ export async function getHadithByCollectionAndNumber({
   "use cache";
   cacheLife("max");
 
+  const snapshot = await loadHadithSnapshot(collection);
+  if (snapshot) {
+    return snapshot.find((h) => h.hadithNumber === hadithNumber) ?? null;
+  }
+
   try {
     const { hadithText } = await import("./schema");
 
@@ -1202,6 +1262,18 @@ export async function getAdjacentHadiths(
 ): Promise<{ previous: number | null; next: number | null }> {
   "use cache";
   cacheLife("max");
+
+  const snapshot = await loadHadithSnapshot(collection);
+  if (snapshot) {
+    return {
+      previous:
+        snapshot.findLast((h) => h.hadithNumber < hadithNumber)?.hadithNumber ??
+        null,
+      next:
+        snapshot.find((h) => h.hadithNumber > hadithNumber)?.hadithNumber ??
+        null,
+    };
+  }
 
   try {
     const { hadithText } = await import("./schema");
@@ -1253,6 +1325,15 @@ export async function getAdjacentHadiths(
 export async function getCollectionStats(collection: string) {
   "use cache";
   cacheLife("max");
+
+  const snapshot = await loadHadithSnapshot(collection);
+  if (snapshot) {
+    return {
+      total: snapshot.length,
+      minNumber: snapshot[0].hadithNumber,
+      maxNumber: snapshot[snapshot.length - 1].hadithNumber,
+    };
+  }
 
   try {
     const { hadithText } = await import("./schema");
