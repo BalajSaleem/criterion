@@ -47,3 +47,6 @@ data/islam_qa.ndjson.gz
 .omc/
 # embedding eval cache
 /.cache/
+
+# Scripture text exported at build time
+.scripture/
