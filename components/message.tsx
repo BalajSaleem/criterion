@@ -4,6 +4,7 @@ import equal from "fast-deep-equal";
 import { motion } from "framer-motion";
 import { memo, useEffect, useState } from "react";
 import type { Vote } from "@/lib/db/schema";
+import { fixHadithLinks } from "@/lib/hadith-links";
 import type { ChatMessage } from "@/lib/types";
 import { cn, replaceAynBackticks, sanitizeText } from "@/lib/utils";
 import { useDataStream } from "./data-stream-provider";
@@ -138,7 +139,9 @@ const PurePreviewMessage = ({
                     >
                       <Response>
                         {message.role === "assistant"
-                          ? replaceAynBackticks(sanitizeText(part.text))
+                          ? fixHadithLinks(
+                              replaceAynBackticks(sanitizeText(part.text))
+                            )
                           : sanitizeText(part.text)}
                       </Response>
                     </MessageContent>
@@ -192,12 +195,15 @@ const PurePreviewMessage = ({
               );
             }
 
-            if (type === "tool-queryHadith") {
+            if (
+              type === "tool-queryHadith" ||
+              type === "tool-getHadithByReference"
+            ) {
               const { toolCallId, state } = part;
 
               return (
                 <Tool defaultOpen={false} key={toolCallId}>
-                  <ToolHeader state={state} type="tool-queryHadith" />
+                  <ToolHeader state={state} type={type} />
                   <ToolContent>
                     {(state === "input-available" ||
                       state === "output-available") &&

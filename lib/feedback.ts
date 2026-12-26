@@ -153,6 +153,7 @@ export function extractSourcesFromParts(parts: unknown): FeedbackSource[] {
         collectQuranSources(part.output, "results", sources);
         break;
       case "tool-queryHadith":
+      case "tool-getHadithByReference":
         collectHadithSources(part.output, sources);
         break;
       default:

@@ -80,7 +80,7 @@ User speaks question
 ```
 app/(chat)/api/chat/route.ts     # Main chat endpoint (POST/DELETE)
   └─ streamText()                # Vercel AI SDK streaming
-      ├─ Tools: queryQuran, queryHadith, getQuranByReference, getTafsir
+      ├─ Tools: queryQuran, queryHadith, getQuranByReference, getHadithByReference, getTafsir
       ├─ Multi-step: stepCountIs(2)
       └─ Output: JsonToSseTransformStream → SSE to client
 
@@ -147,6 +147,7 @@ lib/tafsir.ts                    # Excerpt rule: ≤1,000 words to the model (st
 - `queryQuran` → Top 7 verses for RAG, top 3 with ±2 context (400-600 tokens)
 - `queryHadith` → Top 3 hadiths, with grade/collection filters
 - `getQuranByReference` → Exact verses; flat, required params so models call it reliably
+- `getHadithByReference` → Exact hadiths by `collection:number`, so the model checks a remembered hadith before citing it
 - `getTafsir` → Ibn Kathir passages covering the verses (≤3 passages). The model gets an English excerpt capped at 1,000 words via `toModelOutput` (Arabic quotes and verse text dropped, long passages keep start + end); the UI card shows the full passage and links to quran.com
 
 **Search API:**
@@ -295,9 +296,10 @@ streamText({
     "queryQuran",
     "queryHadith",
     "getQuranByReference",
+    "getHadithByReference",
     "getTafsir",
   ],
-  tools: { queryQuran, queryHadith, getQuranByReference, getTafsir },
+  tools: { queryQuran, queryHadith, getQuranByReference, getHadithByReference, getTafsir },
 });
 ```
 

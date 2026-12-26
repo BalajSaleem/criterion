@@ -22,6 +22,7 @@ import { entitlementsByUserType } from "@/lib/ai/entitlements";
 import type { ChatModel } from "@/lib/ai/models";
 import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
 import { myProvider } from "@/lib/ai/providers";
+import { getHadithByReference } from "@/lib/ai/tools/get-hadith-by-reference";
 import { getQuranByReference } from "@/lib/ai/tools/get-quran-by-reference";
 import { getTafsir } from "@/lib/ai/tools/get-tafsir";
 import { queryHadith } from "@/lib/ai/tools/query-hadith";
@@ -224,7 +225,13 @@ export async function POST(request: Request) {
     let finalMergedUsage: AppUsage | undefined;
     const streamStartTimer = new PerformanceTimer("chat:stream-generation");
 
-    const tools = { queryQuran, queryHadith, getQuranByReference, getTafsir };
+    const tools = {
+      queryQuran,
+      queryHadith,
+      getQuranByReference,
+      getHadithByReference,
+      getTafsir,
+    };
 
     const stream = createUIMessageStream({
       execute: async ({ writer: dataStream }) => {
@@ -239,6 +246,7 @@ export async function POST(request: Request) {
             "queryQuran",
             "queryHadith",
             "getQuranByReference",
+            "getHadithByReference",
             "getTafsir",
           ],
           tools,

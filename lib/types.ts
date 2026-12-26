@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { queryQuran } from "./ai/tools/query-quran";
 import type { queryHadith } from "./ai/tools/query-hadith";
 import type { getQuranByReference } from "./ai/tools/get-quran-by-reference";
+import type { getHadithByReference } from "./ai/tools/get-hadith-by-reference";
 import type { getTafsir } from "./ai/tools/get-tafsir";
 import type { Suggestion } from "./db/schema";
 import type { AppUsage } from "./usage";
@@ -19,12 +20,14 @@ export type MessageMetadata = z.infer<typeof messageMetadataSchema>;
 type queryQuranTool = InferUITool<typeof queryQuran>;
 type queryHadithTool = InferUITool<typeof queryHadith>;
 type getQuranByReferenceTool = InferUITool<typeof getQuranByReference>;
+type getHadithByReferenceTool = InferUITool<typeof getHadithByReference>;
 type getTafsirTool = InferUITool<typeof getTafsir>;
 
 export type ChatTools = {
   queryQuran: queryQuranTool;
   queryHadith: queryHadithTool;
   getQuranByReference: getQuranByReferenceTool;
+  getHadithByReference: getHadithByReferenceTool;
   getTafsir: getTafsirTool;
 };
 
