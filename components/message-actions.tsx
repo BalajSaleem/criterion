@@ -14,6 +14,7 @@ import {
   type Vote,
 } from "@/lib/db/schema";
 import { MAX_COMMENT_LENGTH, submitFeedback } from "@/lib/feedback";
+import { fixHadithLinks } from "@/lib/hadith-links";
 import type { ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Action, Actions } from "./elements/actions";
@@ -61,7 +62,9 @@ export function PureMessageActions({
       return;
     }
 
-    await copyToClipboard(textFromParts);
+    await copyToClipboard(
+      message.role === "assistant" ? fixHadithLinks(textFromParts) : textFromParts
+    );
     toast.success(t("copied"));
   };
 

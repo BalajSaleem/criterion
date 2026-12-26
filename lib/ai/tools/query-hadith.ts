@@ -2,7 +2,39 @@ import { tool } from "ai";
 import { z } from "zod";
 import { findRelevantHadiths } from "../embeddings";
 import { getCollectionName, HADITH_COLLECTIONS } from "@/lib/hadith-metadata";
+import type { HadithText } from "@/lib/db/schema";
 import { replaceAynBackticks } from "@/lib/utils";
+
+// The source text spells ayn with a backtick, which the model would copy into
+// markdown, so swap it for ʿ first.
+export const formatHadith = (
+  h: Pick<
+    HadithText,
+    | "reference"
+    | "collectionName"
+    | "englishText"
+    | "arabicText"
+    | "grade"
+    | "narratorChain"
+    | "bookName"
+    | "chapterName"
+    | "sourceUrl"
+  >
+) => ({
+  reference: replaceAynBackticks(h.reference),
+  collection: replaceAynBackticks(h.collectionName),
+
+  english: replaceAynBackticks(h.englishText),
+  arabic: h.arabicText,
+
+  grade: h.grade || "Unknown",
+  narrator: replaceAynBackticks(h.narratorChain || "Not specified"),
+
+  book: replaceAynBackticks(h.bookName || "Not specified"),
+  chapter: replaceAynBackticks(h.chapterName || "Not specified"),
+
+  sourceUrl: h.sourceUrl || "",
+});
 
 export const queryHadith = tool({
   description: `Search authentic Hadith (sayings and actions of Prophet Muhammad ﷺ) for Islamic guidance.
@@ -45,25 +77,6 @@ export const queryHadith = tool({
       };
     }
 
-
-    // Format hadiths for LLM. The source text spells ayn with a backtick,
-    // which the model would copy into markdown, so swap it for ʿ first.
-    const formattedHadiths = hadiths.map((h) => ({
-      reference: replaceAynBackticks(h.reference),
-      collection: replaceAynBackticks(h.collectionName),
-
-      english: replaceAynBackticks(h.englishText),
-      arabic: h.arabicText,
-
-      grade: h.grade || "Unknown",
-      narrator: replaceAynBackticks(h.narratorChain || "Not specified"),
-
-      book: replaceAynBackticks(h.bookName || "Not specified"),
-      chapter: replaceAynBackticks(h.chapterName || "Not specified"),
-
-      sourceUrl: h.sourceUrl || "",
-    }));
-
     // Determine which collections were searched
     const collectionsSearched = collections
       ? collections.map((c) => replaceAynBackticks(getCollectionName(c)))
@@ -74,7 +87,7 @@ export const queryHadith = tool({
       totalHadiths: hadiths.length,
       collectionsSearched,
       gradeFilter: gradePreference,
-      hadiths: formattedHadiths,
+      hadiths: hadiths.map(formatHadith),
     };
   },
 });

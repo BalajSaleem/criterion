@@ -51,6 +51,10 @@ const getToolIcon = (type: ToolUIPart["type"]) => {
       icon: <Bookmark className="size-3.5" />,
       colorClass: "text-amber-600 dark:text-amber-400",
     },
+    "tool-getHadithByReference": {
+      icon: <Bookmark className="size-3.5" />,
+      colorClass: "text-sky-600 dark:text-sky-400",
+    },
     "tool-getTafsir": {
       icon: <Library className="size-3.5" />,
       colorClass: "text-violet-600 dark:text-violet-400",
@@ -88,6 +92,15 @@ const getToolDisplayMessage = (type: ToolUIPart["type"], state: ToolUIPart["stat
       "output-available": "Found verse reference",
       "output-error": "Failed to get verse reference",
       "output-denied": "Verse lookup was denied",
+    },
+    "tool-getHadithByReference": {
+      "input-streaming": "Preparing hadith lookup...",
+      "input-available": "Looking up hadith reference...",
+      "approval-requested": "Approval requested for hadith lookup",
+      "approval-responded": "Approval received for hadith lookup",
+      "output-available": "Looked up hadith reference",
+      "output-error": "Failed to get hadith reference",
+      "output-denied": "Hadith lookup was denied",
     },
     "tool-getTafsir": {
       "input-streaming": "Preparing to read Tafsir Ibn Kathir...",
