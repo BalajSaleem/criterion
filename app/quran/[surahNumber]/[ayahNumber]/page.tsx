@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     path: `/quran/${surahNum}/${ayahNum}`,
+    hasOwnImage: true,
     keywords: [
       `Quran ${surahNum}:${ayahNum}`,
       verse.surahNameEnglish,

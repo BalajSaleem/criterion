@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
     "/questions/**": ["./.scripture/*.json"],
     "/quran/**": ["./.scripture/quran.json"],
     "/hadith/**": ["./.scripture/hadith-*.json"],
-    "/sitemap.xml": ["./.scripture/hadith-*.json"],
     "/api/chat": ["./.scripture/*.json"],
   },
   images: {

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { ShareVerse } from '@/components/quran/shared/share-verse';
 import { cn } from '@/lib/utils';
 import { buildQuranUrl } from '@/lib/quran-url-helpers';
 
@@ -98,14 +99,25 @@ export function VerseCard({
         
         {/* Only show Quran.com link if card itself is not clickable (to avoid nested anchors) */}
         {showQuranComLink && !isCardClickable && (
-          <a
-            href={`https://quran.com/${verse.surahNumber}/${verse.ayahNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-muted-foreground hover:text-foreground"
-          >
-            {isHighlighted ? 'View on Quran.com ↗' : 'Quran.com ↗'}
-          </a>
+          <div className="flex items-center gap-4">
+            {isHighlighted && (
+              <ShareVerse
+                ayahNumber={verse.ayahNumber}
+                reference={`${verse.surahNameEnglish ?? 'Quran'} ${verse.surahNumber}:${verse.ayahNumber}`}
+                surahNumber={verse.surahNumber}
+                text={translationText}
+                translator={(verse.translation && verse.translatorName) || undefined}
+              />
+            )}
+            <a
+              href={`https://quran.com/${verse.surahNumber}/${verse.ayahNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-muted-foreground hover:text-foreground"
+            >
+              {isHighlighted ? 'View on Quran.com ↗' : 'Quran.com ↗'}
+            </a>
+          </div>
         )}
       </div>
 
