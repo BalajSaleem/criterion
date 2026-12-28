@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShareVerse } from "@/components/quran/shared/share-verse";
 import {
   getHadithByCollectionAndNumber,
   getVerseRange,
@@ -34,6 +35,15 @@ async function loadQuote({ ref, excerpt }: QuestionQuote) {
         excerpt
       ),
       href: `/quran/${surah}/${start}`,
+      share:
+        excerpt || start !== end
+          ? null
+          : {
+              surahNumber: surah,
+              ayahNumber: start,
+              reference: `${verses[0].surahNameEnglish} ${ref}`,
+              text: verses[0].textEnglish,
+            },
       source: {
         name: "Quran.com",
         href: `https://quran.com/${surah}/${start === end ? start : `${start}-${end}`}`,
@@ -56,6 +66,7 @@ async function loadQuote({ ref, excerpt }: QuestionQuote) {
     arabic: null,
     english: applyExcerpt(hadith.englishText, excerpt),
     href: `/hadith/${collection}/${number}`,
+    share: null,
     source: {
       name: "Sunnah.com",
       href: hadith.sourceUrl ?? `https://sunnah.com/${ref}`,
@@ -65,7 +76,7 @@ async function loadQuote({ ref, excerpt }: QuestionQuote) {
 
 /** A Quran or hadith quote, worded exactly as in Criterion's own data. */
 export async function SourceQuote({ quote }: { quote: QuestionQuote }) {
-  const { label, detail, intro, arabic, english, href, source } =
+  const { label, detail, intro, arabic, english, href, share, source } =
     await loadQuote(quote);
 
   return (
@@ -89,14 +100,17 @@ export async function SourceQuote({ quote }: { quote: QuestionQuote }) {
           {label}
         </Link>
         <span>{detail}</span>
-        <a
-          className="ml-auto hover:text-foreground"
-          href={source.href}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {source.name} ↗
-        </a>
+        <span className="ml-auto flex items-center gap-4">
+          {share && <ShareVerse {...share} />}
+          <a
+            className="hover:text-foreground"
+            href={source.href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {source.name} ↗
+          </a>
+        </span>
       </figcaption>
     </figure>
   );

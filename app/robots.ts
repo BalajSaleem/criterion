@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/chat/'],
       },
     ],
-    sitemap: [`${siteUrl}/sitemap.xml`, `${siteUrl}/questions/sitemap.xml`],
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
