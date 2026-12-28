@@ -253,7 +253,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href={`/?q=${encodeURIComponent(`Tell me more about ${topic.title.toLowerCase()} in Islam`)}`}
+              href={`/?query=${encodeURIComponent(`Tell me more about ${topic.title.toLowerCase()} in Islam`)}`}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium"
             >
               <MessageCircle className="h-5 w-5" />
