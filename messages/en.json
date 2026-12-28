@@ -32,6 +32,17 @@
       "Tell me about the Prophet Muhammad (pbuh)."
     ]
   },
+  "explore": {
+    "label": "Explore topics and surahs",
+    "forgiveness": "Forgiveness",
+    "patience": "Patience",
+    "trustInAllah": "Trust in Allah",
+    "prayer": "Prayer",
+    "ayatAlKursi": "Ayat al-Kursi",
+    "alFatihah": "Al-Fatihah",
+    "alKahf": "Al-Kahf",
+    "yaSin": "Ya-Sin"
+  },
   "sidebar": {
     "today": "Today",
     "yesterday": "Yesterday",

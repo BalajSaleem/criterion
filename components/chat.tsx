@@ -8,6 +8,7 @@ import useSWR, { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { ChatFooter } from "@/components/chat-footer";
 import { ChatHeader } from "@/components/chat-header";
+import { ExploreLinks } from "@/components/explore-links";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -196,6 +197,7 @@ export function Chat({
                 />
               </div>
             )}
+            {!isReadonly && <ExploreLinks />}
           </div>
         ) : (
           // Chat view: normal layout

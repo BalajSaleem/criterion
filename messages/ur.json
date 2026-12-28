@@ -32,6 +32,17 @@
       "نبی محمد صلی اللہ علیہ وسلم کے بارے میں بتائیں۔"
     ]
   },
+  "explore": {
+    "label": "موضوعات اور سورتیں دیکھیں",
+    "forgiveness": "مغفرت",
+    "patience": "صبر",
+    "trustInAllah": "اللہ پر توکل",
+    "prayer": "نماز",
+    "ayatAlKursi": "آیت الکرسی",
+    "alFatihah": "الفاتحہ",
+    "alKahf": "الکہف",
+    "yaSin": "یٰس"
+  },
   "sidebar": {
     "today": "آج",
     "yesterday": "کل",

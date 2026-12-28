@@ -1319,45 +1319,6 @@ export async function getAdjacentHadiths(
   }
 }
 
-/**
- * Get collection statistics
- */
-export async function getCollectionStats(collection: string) {
-  "use cache";
-  cacheLife("max");
-
-  const snapshot = await loadHadithSnapshot(collection);
-  if (snapshot) {
-    return {
-      total: snapshot.length,
-      minNumber: snapshot[0].hadithNumber,
-      maxNumber: snapshot[snapshot.length - 1].hadithNumber,
-    };
-  }
-
-  try {
-    const { hadithText } = await import("./schema");
-
-    const [stats] = await db
-      .select({
-        total: count(hadithText.id),
-        minNumber: sql<number>`MIN(${hadithText.hadithNumber})`,
-        maxNumber: sql<number>`MAX(${hadithText.hadithNumber})`,
-      })
-      .from(hadithText)
-      .where(eq(hadithText.collection, collection))
-      .execute();
-
-    return stats || null;
-  } catch (error) {
-    console.error("Failed to get collection stats:", error);
-    throw new ChatSDKError(
-      "bad_request:database",
-      "Failed to get collection stats"
-    );
-  }
-}
-
 // =======================
 // Voice Session Queries
 // =======================

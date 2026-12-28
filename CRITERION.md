@@ -486,7 +486,8 @@ volume = sqrt(sum((sample - 128)² / 128²) / samples);
 
 ## 11. SEO & Discoverability
 
-**Sitemap**: 6,378 URLs (8 static + 114 Surahs + 6,236 verses + 20 topics)  
+**Sitemap**: only the strongest pages (static, topics, surahs, `FAMOUS_VERSES`, 40 Hadith Nawawi), so Google crawls them first. Other verse and hadith pages stay indexable but aren't listed  
+**Homepage links**: `components/explore-links.tsx` links key topics, surahs and verses  
 **Server-Side Rendering**: Search pages pre-render results for instant loading + SEO  
 **Dynamic Metadata**: Unique titles/descriptions per search query  
 **Public Access**: All content pages accessible without authentication  
@@ -543,7 +544,7 @@ pnpm test:quran
 pnpm dev  # localhost:3000
 
 # 5. SEO verification
-curl https://criterion.life/sitemap.xml | grep -c "<url>"  # Should show: 6378
+curl https://criterion.life/sitemap.xml | grep -c "<url>"  # Should show: 224
 ```
 
 **Key URLs**:
