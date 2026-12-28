@@ -4,7 +4,7 @@ import { getLocale } from "next-intl/server";
 import { Chat } from "@/components/chat";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { generateUUID } from "@/lib/utils";
-import { getRamadanDay, RAMADAN_VERSES } from "@/lib/ramadan";
+import { getRamadanDay, RAMADAN_REFLECTIONS } from "@/lib/ramadan";
 import { isBot } from "@/lib/bot-detection";
 import { auth } from "../(auth)/auth";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -27,8 +27,8 @@ export const metadata = createPageMetadata({
   ],
 });
 
-// The Ramadan verse is in English only for now
-async function getRamadanVerse(
+// The Ramadan reflection is in English only for now
+async function getRamadanReflection(
   searchParams: Promise<{ ramadan?: string }>
 ) {
   if ((await getLocale()) !== "en") return undefined;
@@ -41,7 +41,7 @@ async function getRamadanVerse(
   const timeZone = (await headers()).get("x-vercel-ip-timezone") ?? undefined;
   const day = previewDay || getRamadanDay(new Date(), timeZone);
 
-  return day ? RAMADAN_VERSES[day - 1] : undefined;
+  return day ? RAMADAN_REFLECTIONS[day - 1] : undefined;
 }
 
 export default async function Page({
@@ -63,7 +63,7 @@ export default async function Page({
 
   const modelId = cookieStore.get("chat-model")?.value || DEFAULT_CHAT_MODEL;
   const id = generateUUID();
-  const ramadanVerse = await getRamadanVerse(searchParams);
+  const ramadanReflection = await getRamadanReflection(searchParams);
 
   return (
     <Chat
@@ -74,7 +74,7 @@ export default async function Page({
       initialVisibilityType="private"
       isReadonly={false}
       key={id}
-      ramadanVerse={ramadanVerse}
+      ramadanReflection={ramadanReflection}
     />
   );
 }

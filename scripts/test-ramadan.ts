@@ -1,25 +1,19 @@
-/** Checks the Ramadan verses against the source text, and the dates they show on. */
+/** Checks the Ramadan reflections and the dates they show on. */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { getRamadanDay, RAMADAN_VERSES } from "../lib/ramadan";
+import { getSurahMetadata } from "../lib/quran-metadata";
+import {
+  getRamadanDay,
+  MAX_REFLECTION_LENGTH,
+  RAMADAN_REFLECTIONS,
+} from "../lib/ramadan";
 
-function load(file: string) {
-  const verses = new Map<string, string>();
-  for (const line of readFileSync(file, "utf8").split("\n")) {
-    const [surah, ayah, ...text] = line.split("|");
-    verses.set(`${surah}:${ayah}`, text.join("|").trim());
-  }
-  return verses;
-}
-
-const english = load("data/en.sahih.txt");
-const arabic = load("data/quran-arabic.txt");
 const seen = new Set<string>();
 
-for (const verse of RAMADAN_VERSES) {
-  const ref = `${verse.surahNumber}:${verse.ayahNumber}`;
-  assert.equal(verse.textEnglish, english.get(ref), `English text of ${ref}`);
-  assert.equal(verse.textArabic, arabic.get(ref), `Arabic text of ${ref}`);
+for (const { surahNumber, ayahNumber, text } of RAMADAN_REFLECTIONS) {
+  const ref = `${surahNumber}:${ayahNumber}`;
+  const verses = getSurahMetadata(surahNumber)?.verses ?? 0;
+  assert.ok(ayahNumber >= 1 && ayahNumber <= verses, `${ref} does not exist`);
+  assert.ok(text.length <= MAX_REFLECTION_LENGTH, `${ref} is too long`);
   assert.ok(!seen.has(ref), `${ref} is used twice`);
   seen.add(ref);
 }
@@ -38,4 +32,4 @@ assert.equal(day("2027-02-07T20:00:00Z", "America/New_York"), null);
 assert.equal(day("2027-03-09T12:00:00Z", "America/New_York"), 30);
 assert.equal(day("2027-02-08T12:00:00Z", "Not/AZone"), 1);
 
-console.log(`${RAMADAN_VERSES.length} Ramadan verses match the source text`);
+console.log(`${RAMADAN_REFLECTIONS.length} Ramadan reflections and the dates are fine`);
