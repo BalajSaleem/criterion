@@ -11,6 +11,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { ShareVerse } from "@/components/quran/shared/share-verse";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -206,6 +207,15 @@ const ReferenceCard = ({ result }: { result: ReferenceResult }) => {
           <span className="shrink-0 text-muted-foreground">
             ({result.surahNameArabic})
           </span>
+          {targetVerses.length === 1 && (
+            <ShareVerse
+              ayahNumber={targetVerses[0].ayahNumber}
+              className="ml-auto font-normal"
+              reference={`${result.surahNameEnglish} ${result.surahNumber}:${targetVerses[0].ayahNumber}`}
+              surahNumber={result.surahNumber}
+              text={targetVerses[0].textEnglish}
+            />
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {result.metadata.surahType && (

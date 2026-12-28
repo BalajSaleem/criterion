@@ -71,11 +71,14 @@ export function createPageMetadata({
   path = "",
   keywords,
   noIndex = false,
+  hasOwnImage = false,
   publishedTime,
   modifiedTime,
 }: OpenGraphMetadataOptions & {
   keywords?: string[];
   noIndex?: boolean;
+  /** The route has its own opengraph-image and twitter-image files */
+  hasOwnImage?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
 }): Metadata {
@@ -88,6 +91,12 @@ export function createPageMetadata({
     metadataBase: new URL(siteUrl),
     category: 'Religion & Spirituality',
   };
+
+  // Images set here would override the route's own image files
+  if (hasOwnImage) {
+    delete metadata.openGraph?.images;
+    delete metadata.twitter?.images;
+  }
 
   // Add article-specific Open Graph metadata if timestamps provided
   if (publishedTime || modifiedTime) {
