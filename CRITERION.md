@@ -497,6 +497,11 @@ volume = sqrt(sum((sample - 128)² / 128²) / samples);
 - Cover 5 pillars, core beliefs, moral topics, common questions
 - Reuse existing RAG infrastructure (zero manual content creation)
 
+**Question Pages** (`/questions/[slug]`, content in `lib/questions.ts`):
+- Written answers to what seekers search for (becoming Muslim, forgiveness, anxiety, Jesus, losing faith)
+- Quotes are stored as references and loaded from our own Quran and hadith text; run `pnpm test:questions` after editing
+- Listed in their own sitemap, `/questions/sitemap.xml`
+
 ---
 
 ## 12. Performance

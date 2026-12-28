@@ -30,6 +30,7 @@
     "ingest:tafsir": "npx tsx scripts/ingest-tafsir.ts",
     "test:tafsir": "npx tsx scripts/test-tafsir.ts",
     "test:hadith-links": "npx tsx scripts/test-hadith-links.ts",
+    "test:questions": "npx tsx scripts/test-questions.ts",
     "ingest:hadith": "npx tsx scripts/ingest-hadith.ts",
     "reembed": "npx tsx scripts/reembed.ts",
     "export:scripture": "npx tsx scripts/export-scripture.ts",
