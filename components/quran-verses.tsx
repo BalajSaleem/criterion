@@ -11,6 +11,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { ShareVerse } from "@/components/quran/shared/share-verse";
 import { clampAyahNumber } from "@/lib/config/quran-config";
 import { cn } from "@/lib/utils";
 
@@ -167,6 +168,15 @@ const VerseCard = ({ verse }: { verse: VerseData }) => {
           <span className="shrink-0 text-muted-foreground">
             ({verse.surahArabic})
           </span>
+          {surahNum > 0 && ayahNum > 0 && (
+            <ShareVerse
+              ayahNumber={ayahNum}
+              className="ml-auto font-normal"
+              reference={verse.reference}
+              surahNumber={surahNum}
+              text={verse.english}
+            />
+          )}
         </div>
       </div>
 
