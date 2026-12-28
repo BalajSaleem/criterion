@@ -23,12 +23,14 @@ import { useChatVisibility } from "@/hooks/use-chat-visibility";
 import { useFirstVisitDisclaimer } from "@/hooks/use-first-visit-disclaimer";
 import type { Vote } from "@/lib/db/schema";
 import { ChatSDKError } from "@/lib/errors";
+import type { RamadanVerse as RamadanVerseData } from "@/lib/ramadan";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import type { AppUsage } from "@/lib/usage";
 import { fetcher, fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
 import { useDataStream } from "./data-stream-provider";
 import { Messages } from "./messages";
 import { MultimodalInput } from "./multimodal-input";
+import { RamadanVerse } from "./ramadan-verse";
 import { getChatHistoryPaginationKey } from "./sidebar-history";
 import { toast } from "./toast";
 import type { VisibilityType } from "./visibility-selector";
@@ -41,6 +43,7 @@ export function Chat({
   isReadonly,
   autoResume,
   initialLastContext,
+  ramadanVerse,
 }: {
   id: string;
   initialMessages: ChatMessage[];
@@ -49,6 +52,7 @@ export function Chat({
   isReadonly: boolean;
   autoResume: boolean;
   initialLastContext?: AppUsage;
+  ramadanVerse?: RamadanVerseData;
 }) {
   const { visibilityType } = useChatVisibility({
     chatId: id,
@@ -166,7 +170,7 @@ export function Chat({
 
         {messages.length === 0 ? (
           // Greeting view: centered on mobile
-          <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4">
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-6 overflow-y-auto px-4">
             <Messages
               chatId={id}
               isReadonly={isReadonly}
@@ -176,6 +180,18 @@ export function Chat({
               status={status}
               votes={votes}
             />
+            {ramadanVerse && (
+              <RamadanVerse
+                onAsk={(question) => {
+                  window.history.replaceState({}, "", `/chat/${id}`);
+                  sendMessage({
+                    role: "user",
+                    parts: [{ type: "text", text: question }],
+                  });
+                }}
+                verse={ramadanVerse}
+              />
+            )}
             {!isReadonly && (
               <div className="w-full max-w-4xl">
                 <MultimodalInput
