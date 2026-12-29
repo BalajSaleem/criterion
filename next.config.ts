@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   // Scripture text exported at build time, read by these routes
   outputFileTracingIncludes: {
+    "/questions/**": ["./.scripture/*.json"],
     "/quran/**": ["./.scripture/quran.json"],
     "/hadith/**": ["./.scripture/hadith-*.json"],
     "/api/chat": ["./.scripture/*.json"],

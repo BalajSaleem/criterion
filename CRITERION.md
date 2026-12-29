@@ -486,7 +486,7 @@ volume = sqrt(sum((sample - 128)² / 128²) / samples);
 
 ## 11. SEO & Discoverability
 
-**Sitemap**: only the strongest pages (static, topics, surahs, `FAMOUS_VERSES`, 40 Hadith Nawawi), so Google crawls them first. Other verse and hadith pages stay indexable but aren't listed  
+**Sitemap**: only the strongest pages (static, questions, topics, surahs, `FAMOUS_VERSES`, 40 Hadith Nawawi), so Google crawls them first. Other verse and hadith pages stay indexable but aren't listed  
 **Verse sharing**: `ShareVerse` shares a verse, its reference and its page link, never the chat. Each verse page has its own preview card (`opengraph-image.tsx`)  
 **Server-Side Rendering**: Search pages pre-render results for instant loading + SEO  
 **Dynamic Metadata**: Unique titles/descriptions per search query  
@@ -497,6 +497,10 @@ volume = sqrt(sum((sample - 128)² / 128²) / samples);
 **Topic Pages** (20 pre-computed landing pages):
 - Cover 5 pillars, core beliefs, moral topics, common questions
 - Reuse existing RAG infrastructure (zero manual content creation)
+
+**Question Pages** (`/questions/[slug]`, content in `lib/questions.ts`):
+- Written answers to what seekers search for (becoming Muslim, forgiveness, anxiety, Jesus, losing faith)
+- Quotes are stored as references and loaded from our own Quran and hadith text; run `pnpm test:questions` after editing
 
 ---
 
@@ -544,7 +548,7 @@ pnpm test:quran
 pnpm dev  # localhost:3000
 
 # 5. SEO verification
-curl https://criterion.life/sitemap.xml | grep -c "<url>"  # Should show: 224
+curl https://criterion.life/sitemap.xml | grep -c "<url>"  # Should show: 229
 ```
 
 **Key URLs**:

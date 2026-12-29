@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BookOpen, Sparkles, Search } from 'lucide-react';
 import { getAllTopicsSorted, type Topic } from '@/lib/topics';
+import { QUESTIONS } from '@/lib/questions';
 import { SiteHeader } from '@/components/layout/site-header';
 import { createPageMetadata } from '@/lib/seo/metadata';
 
@@ -84,6 +85,24 @@ export default function TopicsPage() {
 
       {/* Topics Grid */}
       <div className="max-w-6xl mx-auto px-4 py-16">
+        <section className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-bold mb-6">
+            Questions people ask
+          </h2>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {QUESTIONS.map((question) => (
+              <li key={question.slug}>
+                <Link
+                  href={`/questions/${question.slug}`}
+                  className="block h-full rounded-lg border bg-card p-4 font-medium hover:border-primary transition-colors"
+                >
+                  {question.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {categories.map((category) => (
           <section key={category} className="mb-16">
             <div className="flex items-center gap-3 mb-8">
