@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     "find Quran verses",
     "semantic Quran search",
   ],
+  alternates: { canonical: "/quran/search" },
   openGraph: {
     title: "Search the Quran - Criterion",
     description:

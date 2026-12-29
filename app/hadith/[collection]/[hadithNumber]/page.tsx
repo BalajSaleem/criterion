@@ -101,7 +101,6 @@ export default async function HadithPage({ params }: PageProps) {
   const breadcrumbSchema = createBreadcrumbSchema([
     { name: 'Home', url: siteUrl },
     { name: 'Hadith', url: `${siteUrl}/hadith` },
-    { name: collectionMeta?.name || collection, url: `${siteUrl}/hadith/${collection}` },
     { name: `#${hadithNum}`, url: canonicalUrl },
   ]);
 

@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import img from "@/app/opengraph-image.png";
 
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://criterion.life/";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://criterion.life";
 
 interface OpenGraphMetadataOptions {
   title: string;
@@ -83,7 +83,8 @@ export function createPageMetadata({
   modifiedTime?: string;
 }): Metadata {
   const metadata: Metadata = {
-    title,
+    // The root layout adds "| Criterion" to titles that don't name the site
+    title: title.includes("Criterion") ? { absolute: title } : title,
     description,
     keywords,
     openGraph: createOpenGraphMetadata({ title, description, path }),

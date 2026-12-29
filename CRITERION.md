@@ -549,6 +549,7 @@ pnpm dev  # localhost:3000
 
 # 5. SEO verification
 curl https://criterion.life/sitemap.xml | grep -c "<url>"  # Should show: 229
+pnpm seo:indexnow  # After adding or changing pages: tells Bing and others to re-read the sitemap's pages
 ```
 
 **Key URLs**:

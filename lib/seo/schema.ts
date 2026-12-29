@@ -3,6 +3,7 @@
  */
 import socialImage from "@/app/opengraph-image.png";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://criterion.life';
+const logoUrl = new URL(socialImage.src, siteUrl).toString();
 
 /**
  * Organization Schema (JSON-LD)
@@ -17,13 +18,15 @@ export const organizationSchema = {
   url: siteUrl,
   logo: {
     '@type': 'ImageObject',
-    url: socialImage.src,
-    width: 512,
-    height: 512,
+    url: logoUrl,
+    width: socialImage.width,
+    height: socialImage.height,
   },
   foundingDate: '2024',
   sameAs: [
-    'https://github.com/BalajSaleem/criterion'
+    'https://github.com/BalajSaleem/criterion',
+    'https://www.instagram.com/criterion.life/',
+    'https://www.tiktok.com/@criterion.life',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -49,7 +52,7 @@ export const websiteSchema = {
     name: 'Criterion',
     logo: {
       '@type': 'ImageObject',
-      url: socialImage.src,
+      url: logoUrl,
     },
   },
   potentialAction: [
@@ -135,7 +138,7 @@ export function createArticleSchema(article: {
       name: 'Criterion',
       logo: {
         '@type': 'ImageObject',
-        url: socialImage.src,
+        url: logoUrl,
       },
     },
   };
@@ -179,7 +182,7 @@ export function createHadithArticleSchema(hadith: {
       name: 'Criterion',
       logo: {
         '@type': 'ImageObject',
-        url: socialImage.src,
+        url: logoUrl,
       },
     },
     isPartOf: {
@@ -190,8 +193,6 @@ export function createHadithArticleSchema(hadith: {
         name: hadith.compiler,
       } : undefined,
     },
-    datePublished: new Date('2024-01-01').toISOString(), // Collection compilation date proxy
-    dateModified: new Date('2024-01-01').toISOString(),
   };
 }
 
@@ -209,11 +210,6 @@ export const softwareApplicationSchema = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    ratingCount: '1',
   },
   description: 'AI-powered Islamic assistant for exploring the Quran, Hadith and Tafsir. Ask questions and get authentic answers from Islamic sources.',
   url: siteUrl,

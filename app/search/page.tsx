@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     return createPageMetadata({
       title: `"${trimmedQuery}" - Quran Search Results`,
       description: `Find Quran verses about ${trimmedQuery}. Search 6,236 verses with AI-powered semantic understanding.`,
-      path: `/search?q=${encodeURIComponent(trimmedQuery)}`,
+      path: '/quran/search', // Same search, and one address for every query
       keywords: [
         'Quran search',
         trimmedQuery,
@@ -33,7 +33,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   return createPageMetadata({
     title: 'Search the Quran - Semantic Search',
     description: 'Search 6,236 Quran verses by topic using AI-powered semantic search.',
-    path: '/search',
+    path: '/quran/search',
     keywords: [
       'Quran search',
       'search Quran verses',

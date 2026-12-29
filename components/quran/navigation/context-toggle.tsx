@@ -32,6 +32,7 @@ export function ContextToggle({
       ) : (
         <Link
           href={buildQuranUrl(basePath, searchParams, { context: 'true' })}
+          rel="nofollow"
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           Show context (±{contextWindow} verses)

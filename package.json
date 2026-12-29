@@ -7,6 +7,7 @@
     "dev": "next dev --turbo",
     "build": "tsx lib/db/migrate && tsx scripts/ingest-tafsir.ts --if-missing && tsx scripts/export-scripture.ts && next build",
     "start": "next start",
+    "seo:indexnow": "tsx scripts/submit-indexnow.ts",
     "lint": "npx ultracite@latest check",
     "format": "npx ultracite@latest fix",
     "db:generate": "drizzle-kit generate",

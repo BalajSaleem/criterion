@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "Prophet Muhammad sayings",
     "Sunnah search",
   ],
+  alternates: { canonical: "/hadith/search" },
   openGraph: {
     title: "Search Authentic Hadith - Criterion",
     description:
