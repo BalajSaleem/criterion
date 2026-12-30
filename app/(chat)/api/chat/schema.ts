@@ -23,6 +23,7 @@ export const postRequestBodySchema = z.object({
   }),
   selectedChatModel: z.enum(["chat-model", "chat-model-reasoning"]),
   selectedVisibilityType: z.enum(["public", "private"]),
+  timeZone: z.unknown().optional(),
 });
 
 export type PostRequestBody = z.infer<typeof postRequestBodySchema>;

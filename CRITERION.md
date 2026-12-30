@@ -25,6 +25,7 @@ Help people understand Islam through authentic sources using natural language qu
 
 ```
 User asks question
+  → Browser sends its IANA time zone; server adds the authoritative UTC clock time
   → Vercel AI SDK streamText with tools
   → LLM autonomously calls queryQuran or queryHadith
   → Vector RAG search
