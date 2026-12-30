@@ -1,7 +1,11 @@
 import { createFAQSchema } from "@/lib/seo/schema";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-const faqs = [
+const faqs: Array<{
+  question: string;
+  answer: string;
+  link?: { href: string; label: string };
+}> = [
   {
     question: "What is Criterion?",
     answer:
@@ -46,6 +50,15 @@ const faqs = [
     question: "Can I search for specific verses or topics?",
     answer:
       "Yes! Use our search page to find Quran verses and Hadiths by theme or topic. You can also browse all 114 Surahs in the Quran section. The AI automatically searches these sources when you ask questions in the chat.",
+  },
+  {
+    question: "Can I use Criterion inside Claude, Cursor or other AI apps?",
+    answer:
+      "Yes. Any AI app that supports MCP (Model Context Protocol) can search the Quran and Hadith through Criterion. Add https://criterion.life/api/mcp as a server in that app. It is free and needs no account.",
+    link: {
+      href: "https://glama.ai/mcp/connectors/io.github.BalajSaleem/criterion",
+      label: "See Criterion's MCP listing on Glama",
+    },
   },
   {
     question: "Who created Criterion?",
@@ -107,6 +120,11 @@ export default function FAQPage() {
             <div key={index} className="border-b pb-6 last:border-b-0">
               <h2 className="text-xl font-semibold mb-3">{faq.question}</h2>
               <p className="text-muted-foreground">{faq.answer}</p>
+              {faq.link && (
+                <p>
+                  <a href={faq.link.href}>{faq.link.label}</a>
+                </p>
+              )}
             </div>
           ))}
         </div>
