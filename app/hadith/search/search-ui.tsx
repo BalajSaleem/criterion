@@ -140,7 +140,7 @@ export function HadithSearchUI({
               className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg transition-colors mb-6 group"
             >
               <BookOpen className="size-4 group-hover:scale-110 transition-transform" />
-              Read 6 ahadith collections
+              Read all 10 collections
             </Link>
 
             {/* Search Form */}

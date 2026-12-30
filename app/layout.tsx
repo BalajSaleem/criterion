@@ -77,15 +77,6 @@ export const metadata: Metadata = {
     creator: "@criterion_life",
     site: "@criterion_life",
   },
-  alternates: {
-    canonical: siteUrl,
-    languages: {
-      'en': siteUrl,
-      'ar': siteUrl,
-      'ur': siteUrl,
-      'tr': siteUrl,
-    },
-  },
   robots: {
     index: true,
     follow: true,

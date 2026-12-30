@@ -6,7 +6,7 @@ import { createBreadcrumbSchema } from '@/lib/seo/schema';
 import { createPageMetadata } from '@/lib/seo/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Hadith - Browse All 6 Major Collections',
+  title: 'Hadith - Browse 10 Major Collections',
   description: 'Browse 33,339 authentic hadiths from 10 major collections: Sahih Bukhari, Sahih Muslim, Jami` at-Tirmidhi, Sunan Abi Dawud, Sunan an-Nasa\'i, Sunan Ibn Majah, Al-Adab Al-Mufrad, Shama\'il Muhammadiyah, 40 Hadith Nawawi, and Riyad as-Salihin. Read narrations from the Prophet Muhammad ﷺ.',
   path: '/hadith',
   keywords: [
