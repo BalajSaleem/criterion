@@ -30,6 +30,7 @@
     "clear:hadith": "npx tsx scripts/clear-hadith-data.ts",
     "ingest:tafsir": "npx tsx scripts/ingest-tafsir.ts",
     "test:tafsir": "npx tsx scripts/test-tafsir.ts",
+    "test:ramadan": "npx tsx scripts/test-ramadan.ts",
     "test:hadith-links": "npx tsx scripts/test-hadith-links.ts",
     "test:questions": "npx tsx scripts/test-questions.ts",
     "ingest:hadith": "npx tsx scripts/ingest-hadith.ts",

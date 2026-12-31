@@ -23,12 +23,14 @@ import { useChatVisibility } from "@/hooks/use-chat-visibility";
 import { useFirstVisitDisclaimer } from "@/hooks/use-first-visit-disclaimer";
 import type { Vote } from "@/lib/db/schema";
 import { ChatSDKError } from "@/lib/errors";
+import type { RamadanReflection as RamadanReflectionData } from "@/lib/ramadan";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import type { AppUsage } from "@/lib/usage";
 import { fetcher, fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
 import { useDataStream } from "./data-stream-provider";
 import { Messages } from "./messages";
 import { MultimodalInput } from "./multimodal-input";
+import { RamadanReflection } from "./ramadan-reflection";
 import { getChatHistoryPaginationKey } from "./sidebar-history";
 import { toast } from "./toast";
 import type { VisibilityType } from "./visibility-selector";
@@ -41,6 +43,7 @@ export function Chat({
   isReadonly,
   autoResume,
   initialLastContext,
+  ramadanReflection,
 }: {
   id: string;
   initialMessages: ChatMessage[];
@@ -49,6 +52,7 @@ export function Chat({
   isReadonly: boolean;
   autoResume: boolean;
   initialLastContext?: AppUsage;
+  ramadanReflection?: RamadanReflectionData;
 }) {
   const { visibilityType } = useChatVisibility({
     chatId: id,
@@ -176,6 +180,7 @@ export function Chat({
               status={status}
               votes={votes}
             />
+            {ramadanReflection && <RamadanReflection {...ramadanReflection} />}
             {!isReadonly && (
               <div className="w-full max-w-4xl">
                 <MultimodalInput

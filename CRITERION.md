@@ -181,6 +181,7 @@ lib/tafsir.ts                    # Excerpt rule: ≤1,000 words to the model (st
 - `QuranVerses` - Displays verses with ±2 context, links to Quran.com
 - `HadithNarrations` - Displays hadiths with grade badges, collapsible narrator chains, links to Sunnah.com
 - `TafsirCommentary` - Displays full tafsir passages with headings, links to quran.com
+- `RamadanReflection` - One-line daily reflection on the homepage during Ramadan (English only), linking to its verse. Entries and dates live in `lib/ramadan.ts`; confirm the dates after the moon sighting. Outside production, `/?ramadan=2` previews day 2. Check with `pnpm test:ramadan`
 
 **Quran Page Components:** (Shared between Surah and Verse pages)
 

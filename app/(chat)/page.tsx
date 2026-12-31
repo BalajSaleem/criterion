@@ -1,8 +1,10 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { Chat } from "@/components/chat";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { generateUUID } from "@/lib/utils";
+import { getRamadanDay, RAMADAN_REFLECTIONS } from "@/lib/ramadan";
 import { isBot } from "@/lib/bot-detection";
 import { auth } from "../(auth)/auth";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -25,7 +27,28 @@ export const metadata = createPageMetadata({
   ],
 });
 
-export default async function Page() {
+// The Ramadan reflection is in English only for now
+async function getRamadanReflection(
+  searchParams: Promise<{ ramadan?: string }>
+) {
+  if ((await getLocale()) !== "en") return undefined;
+
+  // Outside production, ?ramadan=2 previews day 2
+  const previewDay =
+    process.env.VERCEL_ENV === "production"
+      ? undefined
+      : Number((await searchParams).ramadan);
+  const timeZone = (await headers()).get("x-vercel-ip-timezone") ?? undefined;
+  const day = previewDay || getRamadanDay(new Date(), timeZone);
+
+  return day ? RAMADAN_REFLECTIONS[day - 1] : undefined;
+}
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ ramadan?: string }>;
+}) {
   // Access dynamic data sources BEFORE using Math.random() (Next.js 15 requirement)
   const userAgent = (await headers()).get('user-agent') || '';
   const cookieStore = await cookies();
@@ -40,6 +63,7 @@ export default async function Page() {
 
   const modelId = cookieStore.get("chat-model")?.value || DEFAULT_CHAT_MODEL;
   const id = generateUUID();
+  const ramadanReflection = await getRamadanReflection(searchParams);
 
   return (
     <Chat
@@ -50,6 +74,7 @@ export default async function Page() {
       initialVisibilityType="private"
       isReadonly={false}
       key={id}
+      ramadanReflection={ramadanReflection}
     />
   );
 }
