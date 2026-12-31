@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, BookOpen, Sparkles, Search, MessageCircle } from "lucide-react";
 import { CriterionBranding } from "@/components/criterion-branding";
 import { getAllTopicSlugs, getTopicBySlug, getRelatedTopics } from "@/lib/topics";
+import { QUESTIONS } from "@/lib/questions";
 import { findRelevantVerses } from "@/lib/ai/embeddings";
 import { findRelevantHadiths } from "@/lib/ai/embeddings";
 import { cacheLife } from "next/cache";
@@ -88,6 +89,9 @@ export default async function TopicPage({ params }: TopicPageProps) {
   }));
 
   const relatedTopics = getRelatedTopics(slug);
+  const relatedQuestions = QUESTIONS.filter((question) =>
+    question.relatedTopics.includes(slug)
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-white to-zinc-50 dark:from-zinc-950 dark:to-zinc-900">
@@ -268,6 +272,25 @@ export default async function TopicPage({ params }: TopicPageProps) {
             </Link>
           </div>
         </div>
+
+        {/* Questions answered on their own pages */}
+        {relatedQuestions.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold mb-4">Questions people ask</h2>
+            <ul className="space-y-2">
+              {relatedQuestions.map((question) => (
+                <li key={question.slug}>
+                  <Link
+                    href={`/questions/${question.slug}`}
+                    className="text-primary hover:underline"
+                  >
+                    {question.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Related Topics */}
         {relatedTopics.length > 0 && (

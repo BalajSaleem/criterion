@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCollectionMetadata } from "@/lib/hadith-metadata";
+import { QUESTIONS } from "@/lib/questions";
 import { FAMOUS_VERSES } from "@/lib/quran-famous-verses";
 import { SURAH_METADATA } from "@/lib/quran-metadata";
 import { getAllTopicsSorted } from "@/lib/topics";
@@ -31,6 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...STATIC_PAGES,
+    ...QUESTIONS.map(({ slug }) => ({
+      path: `/questions/${slug}`,
+      priority: 0.9,
+    })),
     ...getAllTopicsSorted().map(({ slug, priority }) => ({
       path: `/topics/${slug}`,
       priority,

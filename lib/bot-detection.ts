@@ -116,6 +116,7 @@ export function isStaticAsset(pathname: string): boolean {
     pathname.endsWith('.woff') ||
     pathname.endsWith('.woff2') ||
     pathname.endsWith('.ttf') ||
-    pathname.endsWith('.eot')
+    pathname.endsWith('.eot') ||
+    pathname.endsWith('.txt') // IndexNow key file
   );
 }

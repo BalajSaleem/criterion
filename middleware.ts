@@ -44,7 +44,7 @@ export async function middleware(request: NextRequest) {
   // Public routes
   const publicRoutes = [
     "/about", "/how-it-works", "/faq", "/developers",
-    "/quran", "/hadith", "/search", "/topics", "/speak",
+    "/quran", "/hadith", "/search", "/topics", "/questions", "/speak",
     "/api/v1", // Public API endpoints
     "/api/mcp", // MCP server endpoint
     "/.well-known", // OAuth discovery endpoints

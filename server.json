@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BalajSaleem/criterion",
+  "title": "Criterion: Quran and Hadith",
+  "description": "Search 6,236 Quran verses and 33,339 hadiths from 10 collections, with sources.",
+  "version": "1.1.0",
+  "websiteUrl": "https://criterion.life",
+  "repository": {
+    "url": "https://github.com/BalajSaleem/criterion",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://criterion.life/api/mcp"
+    }
+  ]
+}
