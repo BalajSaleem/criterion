@@ -24,6 +24,7 @@ export type QuestionSection = {
   content: (string | QuestionQuote | QuestionPhrase)[];
   // Ends the section with a link to crisis helplines
   helpline?: boolean;
+  links?: { href: string; label: string; note: string }[];
 };
 
 export type QuestionPage = {
@@ -139,6 +140,24 @@ export const QUESTIONS: QuestionPage[] = [
           "This is often the hardest part. You don't have to explain everything in one conversation, and you don't have to win an argument. Many parents mostly want to know they aren't losing you. The Quran asks for kindness even when parents push against your faith:",
           { ref: "31:15" },
           "If telling them could put you in danger or leave you without a home, you can keep it private for now. Put your safety first and find one person you trust, perhaps through a local mosque or a support group for new Muslims.",
+        ],
+      },
+      {
+        heading: "Learning with other people",
+        content: [
+          "You don't have to do this alone. New Beginnings is a UK charity for new Muslims and people thinking about Islam. These two are free, and Peer Connect is not counselling or a crisis line.",
+        ],
+        links: [
+          {
+            href: "https://beginnings.org.uk/events/",
+            label: "New Beginnings courses",
+            note: "Free classes on Zoom, at UK times.",
+          },
+          {
+            href: "https://beginnings.org.uk/wellbeing/",
+            label: "Peer Connect",
+            note: "A one-to-one wellbeing call with a volunteer, for converts and people thinking about converting.",
+          },
         ],
       },
     ],
