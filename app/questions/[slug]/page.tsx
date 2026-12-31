@@ -155,6 +155,23 @@ function Section({ section }: { section: QuestionSection }) {
           <Phrase key={block.transliteration} phrase={block} />
         );
       })}
+      {section.links && (
+        <ul className="space-y-3">
+          {section.links.map((link) => (
+            <li key={link.href}>
+              <a
+                className="font-medium underline underline-offset-4"
+                href={link.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {link.label} ↗
+              </a>
+              <p className="text-muted-foreground">{link.note}</p>
+            </li>
+          ))}
+        </ul>
+      )}
       {section.helpline && (
         <p>
           <a
