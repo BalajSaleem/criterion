@@ -19,6 +19,7 @@ import { getUsage } from "tokenlens/helpers";
 import { auth, type UserType } from "@/app/(auth)/auth";
 import type { VisibilityType } from "@/components/visibility-selector";
 import { entitlementsByUserType } from "@/lib/ai/entitlements";
+import { getLocalTimeContext } from "@/lib/ai/local-time";
 import type { ChatModel } from "@/lib/ai/models";
 import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
 import { myProvider } from "@/lib/ai/providers";
@@ -94,6 +95,7 @@ export function getStreamContext() {
 export async function POST(request: Request) {
   const requestTimer = new PerformanceTimer("chat:total-request");
   const tracker = new PerformanceTracker();
+  const serverInstant = new Date();
 
   let requestBody: PostRequestBody;
 
@@ -184,12 +186,14 @@ export async function POST(request: Request) {
     const uiMessages = [...convertToUIMessages(messagesFromDb.slice(-10)), message];
 
     const { longitude, latitude, city, country } = geolocation(request);
+    const localTime = getLocalTimeContext(serverInstant, requestBody.timeZone);
 
     const requestHints: RequestHints = {
       longitude,
       latitude,
       city,
       country,
+      ...localTime,
     };
 
     await timeAsync(

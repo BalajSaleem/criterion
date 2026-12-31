@@ -32,6 +32,7 @@
     "test:tafsir": "npx tsx scripts/test-tafsir.ts",
     "test:hadith-links": "npx tsx scripts/test-hadith-links.ts",
     "test:questions": "npx tsx scripts/test-questions.ts",
+    "test:local-time": "pnpm exec tsx --test tests/unit/local-time.test.ts",
     "ingest:hadith": "npx tsx scripts/ingest-hadith.ts",
     "reembed": "npx tsx scripts/reembed.ts",
     "export:scripture": "npx tsx scripts/export-scripture.ts",

@@ -106,6 +106,9 @@ export type RequestHints = {
   longitude: Geo["longitude"];
   city: Geo["city"];
   country: Geo["country"];
+  utcDateTime: string;
+  timeZone: string;
+  localDateTime: string;
 };
 
 export const getRequestPromptFromHints = (requestHints: RequestHints) => `\
@@ -118,5 +121,10 @@ About the origin of user's request:
 
 export const systemPrompt = (requestHints: RequestHints) => {
   const requestPrompt = getRequestPromptFromHints(requestHints);
-  return `${regularPrompt}\n\n${requestPrompt}`;
+  const localTimePrompt = `\
+Current server-authoritative UTC time: ${requestHints.utcDateTime}
+Browser IANA time zone: ${requestHints.timeZone}
+Deterministic local date and time: ${requestHints.localDateTime}
+Use UTC and the validated browser IANA time zone for this request. If the zone or local time is unknown, state the UTC time and say local time/time zone is unknown; do not infer them from location or guess. If location and time zone disagree, treat the browser IANA time zone as the device context.`;
+  return `${regularPrompt}\n\n${requestPrompt}\n${localTimePrompt}`;
 };

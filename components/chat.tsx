@@ -85,6 +85,9 @@ export function Chat({
       api: "/api/chat",
       fetch: fetchWithErrorHandlers,
       prepareSendMessagesRequest(request) {
+        const timeZone =
+          Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+
         return {
           body: {
             id: request.id,
@@ -92,6 +95,7 @@ export function Chat({
             selectedChatModel: currentModelIdRef.current,
             selectedVisibilityType: visibilityType,
             ...request.body,
+            timeZone,
           },
         };
       },
